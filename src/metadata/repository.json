@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "kind": "library",
+  "title": "Ankhorage Notification",
+  "summary": "Unified, platform-independent notification infrastructure for the Ankhorage ecosystem, enabling consistent notification management and delivery across applications and channels.",
+  "purpose": "Unified, platform-independent notification infrastructure for the Ankhorage ecosystem, enabling consistent notification management and delivery across applications and channels."
+}
