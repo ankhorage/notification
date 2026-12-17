@@ -32,21 +32,29 @@ interface ExpoNotificationResponseLike {
   readonly notification: ExpoNotificationLike;
 }
 
+interface ExpoDevicePushTokenLike {
+  readonly data: unknown;
+  readonly type: string;
+}
+
 interface ExpoNotificationsLike {
+  readonly DEFAULT_ACTION_IDENTIFIER: string;
   addNotificationReceivedListener(
     listener: (notification: ExpoNotificationLike) => void,
   ): ExpoSubscriptionLike;
   addNotificationResponseReceivedListener(
     listener: (response: ExpoNotificationResponseLike) => void,
   ): ExpoSubscriptionLike;
+  addPushTokenListener(listener: (token: ExpoDevicePushTokenLike) => void): ExpoSubscriptionLike;
   cancelScheduledNotificationAsync(identifier: string): Promise<void>;
   dismissNotificationAsync(identifier: string): Promise<void>;
-  getDevicePushTokenAsync(): Promise<{ readonly data: string; readonly type: 'apns' | 'fcm' }>;
-  getLastNotificationResponseAsync(): Promise<ExpoNotificationResponseLike | null>;
+  getDevicePushTokenAsync(): Promise<ExpoDevicePushTokenLike>;
+  getLastNotificationResponse(): ExpoNotificationResponseLike | null;
   scheduleNotificationAsync(request: {
     readonly content: ExpoNotificationContentLike;
     readonly trigger: null | { readonly seconds: number };
   }): Promise<string>;
+  unregisterForNotificationsAsync(): Promise<void>;
 }
 
 /*** Explicit Expo Notifications module injection keeps the neutral package root native-free. */
@@ -56,7 +64,6 @@ export interface ExpoNotificationClientOptions extends Omit<
 > {
   readonly notifications: ExpoNotificationsLike;
   readonly platform: 'android' | 'ios';
-  readonly iosRegistrationKind?: 'ios-apns' | 'ios-fcm';
 }
 
 /*** Creates an Expo Notifications adapter with no Expo import in the neutral entrypoint. */
@@ -81,8 +88,11 @@ function createExpoPlatformAdapter(
     registerAsync: () => registerAsync(options),
     scheduleAsync: (message, delayMs) => scheduleAsync(options.notifications, message, delayMs),
     subscribe: (listener) => subscribe(options, listener),
+    subscribeRegistrationRefresh: (listener, onError) =>
+      subscribeRegistrationRefresh(options, listener, onError),
     supports: () => true,
-    unregisterAsync: () => Promise.resolve(),
+    // Android deletes the FCM token; iOS ends the APNs remote-notification registration.
+    unregisterAsync: () => options.notifications.unregisterForNotificationsAsync(),
   };
 }
 
@@ -98,38 +108,48 @@ async function registerAsync(
   };
 }
 
-/*** Preserves the provider distinction required for native token handling. */
+/*** Maps the published Expo device token (typed by host OS) to its provider identity. */
 function registrationIdentity(
   options: ExpoNotificationClientOptions,
-  token: { readonly data: string; readonly type: 'apns' | 'fcm' },
+  token: ExpoDevicePushTokenLike,
 ): NotificationRegistrationIdentity {
-  if (options.platform === 'android' && token.type === 'fcm') {
-    return { kind: 'android-fcm', token: token.data };
+  if (typeof token.data !== 'string' || token.data === '' || token.type !== options.platform) {
+    throw new Error(
+      `Unsupported native notification registration: ${options.platform}/${token.type}`,
+    );
   }
 
-  if (options.platform === 'ios' && token.type === 'apns') {
-    return { kind: 'ios-apns', token: token.data };
-  }
+  // Expo issues an FCM token on Android and an APNs token on iOS.
+  return options.platform === 'android'
+    ? { kind: 'android-fcm', token: token.data }
+    : { kind: 'ios-apns', token: token.data };
+}
 
-  if (
-    options.platform === 'ios' &&
-    token.type === 'fcm' &&
-    options.iosRegistrationKind === 'ios-fcm'
-  ) {
-    return { kind: 'ios-fcm', token: token.data };
-  }
+/*** Surfaces provider token rotation as normalized registrations; failures go to the error sink. */
+function subscribeRegistrationRefresh(
+  options: ExpoNotificationClientOptions,
+  listener: (registration: NotificationRegistration) => void,
+  onError: (error: unknown) => void,
+): () => void {
+  const subscription = options.notifications.addPushTokenListener((token) => {
+    try {
+      listener({ identity: registrationIdentity(options, token), platform: options.platform });
+    } catch (error: unknown) {
+      onError(error);
+    }
+  });
 
-  throw new Error(
-    `Unsupported native notification registration: ${options.platform}/${token.type}`,
-  );
+  return () => {
+    subscription.remove();
+  };
 }
 
 /*** Reads a cold-start response as a normalized opening event. */
-async function getInitialEventAsync(
+function getInitialEventAsync(
   options: ExpoNotificationClientOptions,
 ): Promise<NotificationEvent | undefined> {
-  const response = await options.notifications.getLastNotificationResponseAsync();
-  return response === null ? undefined : eventFromResponse(options.platform, response);
+  const response = options.notifications.getLastNotificationResponse();
+  return Promise.resolve(response === null ? undefined : eventFromResponse(options, response));
 }
 
 /*** Registers reception and response observers and converts them to stable event payloads. */
@@ -141,7 +161,7 @@ function subscribe(
     listener(eventFromNotification(options.platform, 'received', notification));
   });
   const response = options.notifications.addNotificationResponseReceivedListener((event) => {
-    listener(eventFromResponse(options.platform, event));
+    listener(eventFromResponse(options, event));
   });
 
   return () => {
@@ -181,15 +201,17 @@ function eventFromNotification(
 
 /*** Normalizes an opened notification or action response. */
 function eventFromResponse(
-  platform: 'android' | 'ios',
+  options: ExpoNotificationClientOptions,
   response: ExpoNotificationResponseLike,
 ): NotificationEvent {
-  const isDefaultAction = response.actionIdentifier === 'default';
+  // Expo reports a plain tap with its own published constant, never a literal 'default'.
+  const isDefaultAction =
+    response.actionIdentifier === options.notifications.DEFAULT_ACTION_IDENTIFIER;
   return {
     actionId: isDefaultAction ? undefined : response.actionIdentifier,
     kind: isDefaultAction ? 'opened' : 'action',
     message: messageFromContent(response.notification.request.content),
-    platform,
+    platform: options.platform,
   };
 }
 

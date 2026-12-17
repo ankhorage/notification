@@ -1,6 +1,7 @@
 import type { PermissionClient, PermissionState } from '@ankhorage/permissions';
 import { Permission } from '@ankhorage/permissions';
 
+import { NotificationUnsupportedError } from '../../../types/notification.js';
 import type {
   NotificationEvent,
   NotificationMessage,
@@ -20,6 +21,10 @@ export interface NotificationClient {
   requestPermissionAsync(): Promise<PermissionState>;
   scheduleAsync(message: NotificationMessage, delayMs: number): Promise<string>;
   subscribe(listener: (event: NotificationEvent) => void): () => void;
+  subscribeRegistrationRefresh(
+    listener: (registration: NotificationRegistration) => void,
+    onError: (error: unknown) => void,
+  ): () => void;
   supports(operation: NotificationOperation): boolean;
   unregisterAsync(): Promise<void>;
 }
@@ -46,6 +51,8 @@ export function createNotificationClient(
     requestPermissionAsync: () => options.permissionClient.request(Permission.Notifications),
     scheduleAsync: (message, delayMs) => options.platform.scheduleAsync(message, delayMs),
     subscribe: (listener) => options.platform.subscribe(listener),
+    subscribeRegistrationRefresh: (listener, onError) =>
+      subscribeRegistrationRefresh(options.platform, listener, onError),
     supports: (operation) => options.platform.supports(operation),
     unregisterAsync: () => options.platform.unregisterAsync(),
   };
@@ -62,6 +69,19 @@ async function registerAsync(
   }
 
   return options.platform.registerAsync();
+}
+
+/*** Observes provider token or subscription rotation, or reports that the host cannot deliver it. */
+function subscribeRegistrationRefresh(
+  platform: NotificationPlatformAdapter,
+  listener: (registration: NotificationRegistration) => void,
+  onError: (error: unknown) => void,
+): () => void {
+  if (!platform.supports('refresh')) {
+    throw new NotificationUnsupportedError('refresh');
+  }
+
+  return platform.subscribeRegistrationRefresh(listener, onError);
 }
 
 /*** Opens operating-system settings when the permission adapter supports it. */

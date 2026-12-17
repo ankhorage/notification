@@ -45,6 +45,11 @@ export interface WebNotificationClientOptions extends Omit<
 export interface WebNotificationEventSource {
   subscribe(listener: (event: NotificationEvent) => void): () => void;
   getInitialEventAsync?(): Promise<NotificationEvent | undefined>;
+  /**
+   * Signals a `pushsubscriptionchange` observed by the host's service worker. Browsers expose it
+   * only there, so refresh is supported solely when the host provides this bridge.
+   */
+  subscribeSubscriptionChange?(listener: () => void): () => void;
 }
 
 /*** Creates a browser client without replacing or owning the application's service worker. */
@@ -70,7 +75,10 @@ function createWebPlatformAdapter(
     registerAsync: () => registerAsync(options),
     scheduleAsync: () => Promise.reject(new NotificationUnsupportedError('schedule')),
     subscribe: (listener) => options.eventSource?.subscribe(listener) ?? (() => undefined),
-    supports: () => false,
+    subscribeRegistrationRefresh: (listener, onError) =>
+      subscribeRegistrationRefresh(options, listener, onError),
+    supports: (operation) =>
+      operation === 'refresh' && options.eventSource?.subscribeSubscriptionChange !== undefined,
     unregisterAsync: () => unregisterAsync(options.serviceWorker.pushManager),
   };
 }
@@ -100,11 +108,33 @@ async function registerAsync(
   };
 }
 
-/*** Unsubscribes the existing Web Push subscription when one exists. */
+/*** Re-subscribes when the host reports a rotated subscription and emits the new identity. */
+function subscribeRegistrationRefresh(
+  options: WebNotificationClientOptions,
+  listener: (registration: NotificationRegistration) => void,
+  onError: (error: unknown) => void,
+): () => void {
+  const { eventSource } = options;
+
+  if (eventSource?.subscribeSubscriptionChange === undefined) {
+    throw new NotificationUnsupportedError('refresh');
+  }
+
+  return eventSource.subscribeSubscriptionChange(() => {
+    registerAsync(options).then(listener, onError);
+  });
+}
+
+/*** Unsubscribes the existing Web Push subscription; no subscription means nothing to remove. */
 async function unregisterAsync(pushManager: PushManagerLike): Promise<void> {
   const subscription = await pushManager.getSubscription();
 
-  if (subscription !== null) {
-    await subscription.unsubscribe();
+  if (subscription === null) {
+    return;
+  }
+
+  // The browser reports a refused removal as false; that must not look like success.
+  if (!(await subscription.unsubscribe())) {
+    throw new Error('Web Push subscription could not be removed.');
   }
 }

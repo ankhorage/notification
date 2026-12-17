@@ -14,6 +14,10 @@ export interface NotificationPlatformAdapter {
   registerAsync(): Promise<NotificationRegistration>;
   scheduleAsync(message: NotificationMessage, delayMs: number): Promise<string>;
   subscribe(listener: (event: NotificationEvent) => void): () => void;
+  subscribeRegistrationRefresh(
+    listener: (registration: NotificationRegistration) => void,
+    onError: (error: unknown) => void,
+  ): () => void;
   supports(operation: NotificationOperation): boolean;
   unregisterAsync(): Promise<void>;
 }

@@ -63,6 +63,7 @@ test('requires the existing notification permission before registration', () => 
       registerAsync: () => Promise.resolve(webRegistration),
       scheduleAsync: () => Promise.resolve('scheduled'),
       subscribe: () => () => undefined,
+      subscribeRegistrationRefresh: () => () => undefined,
       supports: () => false,
       unregisterAsync: () => Promise.resolve(),
     },
@@ -139,6 +140,9 @@ test('uses Web Push subscriptions and reports unsupported browser scheduling exp
 
 function createExpoNotifications() {
   return {
+    DEFAULT_ACTION_IDENTIFIER: 'expo.modules.notifications.actions.DEFAULT',
+    addPushTokenListener: () => ({ remove: () => undefined }),
+    unregisterForNotificationsAsync: () => Promise.resolve(),
     addNotificationReceivedListener: () => ({ remove: () => undefined }),
     addNotificationResponseReceivedListener: (
       listener: (event: {
@@ -164,8 +168,8 @@ function createExpoNotifications() {
     },
     cancelScheduledNotificationAsync: () => Promise.resolve(),
     dismissNotificationAsync: () => Promise.resolve(),
-    getDevicePushTokenAsync: () => Promise.resolve({ data: 'device-token', type: 'fcm' as const }),
-    getLastNotificationResponseAsync: () => Promise.resolve(null),
+    getDevicePushTokenAsync: () => Promise.resolve({ data: 'device-token', type: 'android' }),
+    getLastNotificationResponse: () => null,
     scheduleNotificationAsync: () => Promise.resolve('scheduled'),
   };
 }

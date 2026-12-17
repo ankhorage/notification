@@ -36,7 +36,7 @@ export interface NotificationEvent {
   readonly actionId?: string;
 }
 
-export type NotificationOperation = 'cancel' | 'dismiss' | 'schedule';
+export type NotificationOperation = 'cancel' | 'dismiss' | 'refresh' | 'schedule';
 
 /*** Explicitly reports an operation that a selected platform cannot perform. */
 export class NotificationUnsupportedError extends Error {
