@@ -1,63 +1,223 @@
 {
-  "type": "module",
-  "files": [
-    "dist"
-  ],
-  "exports": {
-    ".": {
-      "default": "./dist/index.js",
-      "types": "./dist/index.d.ts"
-    }
-  },
-  "bugs": {
-    "url": "https://github.com/ankhorage/notification/issues"
-  },
+  "name": "@ankhorage/notification",
+  "version": "0.1.0",
   "description": "Unified, platform-independent notification infrastructure for the Ankhorage ecosystem, enabling consistent notification management and delivery across applications and channels.",
-  "homepage": "https://github.com/ankhorage/notification#readme",
   "keywords": [
     "ankhorage",
-    "notification",
-    "notifications",
-    "notification-management",
-    "push-notifications",
-    "in-app-notifications",
-    "notification-delivery",
     "cross-platform",
+    "in-app-notifications",
+    "notification",
+    "notification-delivery",
+    "notification-management",
+    "notifications",
+    "push-notifications",
     "typescript"
   ],
   "license": "MIT",
-  "name": "@ankhorage/notification",
-  "private": false,
-  "publishConfig": {
-    "access": "public"
-  },
+  "homepage": "https://github.com/ankhorage/notification#readme",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/ankhorage/notification.git"
   },
-  "version": "0.1.0",
+  "bugs": {
+    "url": "https://github.com/ankhorage/notification/issues"
+  },
+  "private": false,
+  "type": "module",
+  "packageManager": "bun@1.4.5",
+  "publishConfig": {
+    "access": "public"
+  },
+  "exports": {
+    ".": {
+      "default": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    },
+    "./capabilities": {
+      "default": "./dist/capabilities/index.js",
+      "types": "./dist/capabilities/index.d.ts"
+    },
+    "./expo": {
+      "default": "./dist/expo/index.js",
+      "types": "./dist/expo/index.d.ts"
+    },
+    "./server": {
+      "default": "./dist/server/index.js",
+      "types": "./dist/server/index.d.ts"
+    },
+    "./web": {
+      "default": "./dist/web/index.js",
+      "types": "./dist/web/index.d.ts"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "ankh": {
+    "category": "notification",
+    "capabilities": [
+      {
+        "id": "notification.send",
+        "owner": "@ankhorage/notification",
+        "access": [
+          "invoke"
+        ],
+        "binding": {
+          "kind": "action",
+          "bindableAs": [
+            "target"
+          ]
+        },
+        "label": "Send notification",
+        "description": "Send through an authorized server transport."
+      },
+      {
+        "id": "notification.register",
+        "owner": "@ankhorage/notification",
+        "access": [
+          "invoke"
+        ],
+        "binding": {
+          "kind": "action",
+          "bindableAs": [
+            "target"
+          ]
+        },
+        "label": "Register notification device",
+        "description": "Register the current device or browser subscription."
+      },
+      {
+        "id": "notification.unregister",
+        "owner": "@ankhorage/notification",
+        "access": [
+          "invoke"
+        ],
+        "binding": {
+          "kind": "action",
+          "bindableAs": [
+            "target"
+          ]
+        },
+        "label": "Unregister notification device",
+        "description": "Remove the current device or browser subscription."
+      },
+      {
+        "id": "notification.schedule",
+        "owner": "@ankhorage/notification",
+        "access": [
+          "invoke"
+        ],
+        "binding": {
+          "kind": "action",
+          "bindableAs": [
+            "target"
+          ]
+        },
+        "label": "Schedule notification",
+        "description": "Schedule locally when the selected platform supports it."
+      },
+      {
+        "id": "notification.cancel",
+        "owner": "@ankhorage/notification",
+        "access": [
+          "invoke"
+        ],
+        "binding": {
+          "kind": "action",
+          "bindableAs": [
+            "target"
+          ]
+        },
+        "label": "Cancel notification",
+        "description": "Cancel a supported local notification schedule."
+      },
+      {
+        "id": "notification.dismiss",
+        "owner": "@ankhorage/notification",
+        "access": [
+          "invoke"
+        ],
+        "binding": {
+          "kind": "action",
+          "bindableAs": [
+            "target"
+          ]
+        },
+        "label": "Dismiss notification",
+        "description": "Dismiss a supported visible notification."
+      },
+      {
+        "id": "notification.received",
+        "owner": "@ankhorage/notification",
+        "access": [
+          "emit"
+        ],
+        "binding": {
+          "kind": "event",
+          "bindableAs": [
+            "source"
+          ]
+        },
+        "label": "Notification received",
+        "description": "Emit when a notification is received while the client is active."
+      },
+      {
+        "id": "notification.opened",
+        "owner": "@ankhorage/notification",
+        "access": [
+          "emit"
+        ],
+        "binding": {
+          "kind": "event",
+          "bindableAs": [
+            "source"
+          ]
+        },
+        "label": "Notification opened",
+        "description": "Emit when a notification opens the application."
+      },
+      {
+        "id": "notification.action",
+        "owner": "@ankhorage/notification",
+        "access": [
+          "emit"
+        ],
+        "binding": {
+          "kind": "event",
+          "bindableAs": [
+            "source"
+          ]
+        },
+        "label": "Notification action",
+        "description": "Emit when a notification action is selected."
+      }
+    ]
+  },
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
+    "changeset": "ankhorage-changeset",
+    "changeset:status": "ankhorage-changeset status --since=origin/main",
     "docs": "paradox",
-    "test": "bun test",
-    "typecheck": "tsc --noEmit -p tsconfig.json",
     "doctor": "bunx @ankhorage/doctor@0.15.29 validate . --enforce-repository-metadata",
-    "status": "ankhorage-repository package status",
-    "lint": "ankhorage-eslint . --max-warnings=0",
-    "lint:fix": "ankhorage-eslint . --fix --max-warnings=0",
     "format": "ankhorage-prettier --write .",
     "format:check": "ankhorage-prettier --check .",
     "knip:check": "ankhorage-knip",
-    "changeset": "ankhorage-changeset",
-    "changeset:status": "ankhorage-changeset status --since=origin/main",
+    "lint": "ankhorage-eslint . --max-warnings=0",
+    "lint:fix": "ankhorage-eslint . --fix --max-warnings=0",
+    "status": "ankhorage-repository package status",
+    "test": "bun test",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
     "version-packages": "ankhorage-changeset version"
   },
-  "devDependencies": {
-    "typescript": "~6.0.3",
-    "@ankhorage/paradox": "^0.7.2",
-    "@types/node": "^26.6.11",
-    "@ankhorage/devtools": "^2.15.3",
-    "@types/bun": "^1.4.5"
+  "dependencies": {
+    "@ankhorage/contracts": "^29.6.1",
+    "@ankhorage/permissions": "^0.3.37"
   },
-  "packageManager": "bun@1.4.5"
+  "devDependencies": {
+    "@ankhorage/devtools": "^2.15.3",
+    "@ankhorage/paradox": "^0.7.2",
+    "@types/bun": "^1.4.5",
+    "@types/node": "^26.6.11",
+    "typescript": "~6.0.3"
+  }
 }

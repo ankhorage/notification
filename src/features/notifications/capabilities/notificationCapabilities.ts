@@ -1,0 +1,77 @@
+import type { Capability } from '@ankhorage/contracts/capability';
+
+/*** Provider-neutral notification capabilities for existing binding invocation and event models. */
+export const notificationCapabilities = [
+  {
+    access: ['invoke'],
+    binding: { bindableAs: ['target'], kind: 'action' },
+    description: 'Send through an authorized server transport.',
+    id: 'notification.send',
+    label: 'Send notification',
+    owner: '@ankhorage/notification',
+  },
+  {
+    access: ['invoke'],
+    binding: { bindableAs: ['target'], kind: 'action' },
+    description: 'Register the current device or browser subscription.',
+    id: 'notification.register',
+    label: 'Register notification device',
+    owner: '@ankhorage/notification',
+  },
+  {
+    access: ['invoke'],
+    binding: { bindableAs: ['target'], kind: 'action' },
+    description: 'Remove the current device or browser subscription.',
+    id: 'notification.unregister',
+    label: 'Unregister notification device',
+    owner: '@ankhorage/notification',
+  },
+  {
+    access: ['invoke'],
+    binding: { bindableAs: ['target'], kind: 'action' },
+    description: 'Schedule locally when the selected platform supports it.',
+    id: 'notification.schedule',
+    label: 'Schedule notification',
+    owner: '@ankhorage/notification',
+  },
+  {
+    access: ['invoke'],
+    binding: { bindableAs: ['target'], kind: 'action' },
+    description: 'Cancel a supported local notification schedule.',
+    id: 'notification.cancel',
+    label: 'Cancel notification',
+    owner: '@ankhorage/notification',
+  },
+  {
+    access: ['invoke'],
+    binding: { bindableAs: ['target'], kind: 'action' },
+    description: 'Dismiss a supported visible notification.',
+    id: 'notification.dismiss',
+    label: 'Dismiss notification',
+    owner: '@ankhorage/notification',
+  },
+  {
+    access: ['emit'],
+    binding: { bindableAs: ['source'], kind: 'event' },
+    description: 'Emit when a notification is received while the client is active.',
+    id: 'notification.received',
+    label: 'Notification received',
+    owner: '@ankhorage/notification',
+  },
+  {
+    access: ['emit'],
+    binding: { bindableAs: ['source'], kind: 'event' },
+    description: 'Emit when a notification opens the application.',
+    id: 'notification.opened',
+    label: 'Notification opened',
+    owner: '@ankhorage/notification',
+  },
+  {
+    access: ['emit'],
+    binding: { bindableAs: ['source'], kind: 'event' },
+    description: 'Emit when a notification action is selected.',
+    id: 'notification.action',
+    label: 'Notification action',
+    owner: '@ankhorage/notification',
+  },
+] as const satisfies readonly Capability[];
