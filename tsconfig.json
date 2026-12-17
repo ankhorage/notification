@@ -1,12 +1,12 @@
 {
   "compilerOptions": {
-    "target": "ES2022",
+    "forceConsistentCasingInFileNames": true,
     "module": "NodeNext",
     "moduleResolution": "NodeNext",
+    "noEmit": true,
     "strict": true,
-    "forceConsistentCasingInFileNames": true,
-    "types": ["bun", "node"],
-    "noEmit": true
+    "target": "ES2022",
+    "types": ["bun", "node"]
   },
   "include": ["src/**/*.ts"]
 }
