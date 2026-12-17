@@ -1,1 +1,547 @@
-[]
+[
+  {
+    "name": "createNotificationClient",
+    "title": null,
+    "description": "Creates a notification client that delegates permission state to the canonical\npermissions owner and platform work to an isolated adapter.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/features/notifications/application/createNotificationClient.ts",
+    "sourceLocation": {
+      "filePath": "src/features/notifications/application/createNotificationClient.ts",
+      "line": 41,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "CreateNotificationClientOptions",
+      "NotificationClient"
+    ],
+    "signatures": [
+      {
+        "label": "(options: CreateNotificationClientOptions) => NotificationClient",
+        "parameters": [
+          {
+            "name": "options",
+            "type": "CreateNotificationClientOptions",
+            "required": true,
+            "description": null
+          }
+        ],
+        "returnType": "NotificationClient",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "CreateNotificationClientOptions",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/features/notifications/application/createNotificationClient.ts",
+    "sourceLocation": {
+      "filePath": "src/features/notifications/application/createNotificationClient.ts",
+      "line": 32,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "NotificationPlatformAdapter"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "permissionClient",
+        "kind": "property",
+        "type": "PermissionClient",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "platform",
+        "kind": "property",
+        "type": "NotificationPlatformAdapter",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "NotificationClient",
+    "title": null,
+    "description": "The permission-aware client API available to application code.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/features/notifications/application/createNotificationClient.ts",
+    "sourceLocation": {
+      "filePath": "src/features/notifications/application/createNotificationClient.ts",
+      "line": 14,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "NotificationEvent",
+      "NotificationMessage",
+      "NotificationOperation",
+      "NotificationRegistration"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "cancelAsync",
+        "kind": "method",
+        "type": "(id: string) => Promise<void>",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "dismissAsync",
+        "kind": "method",
+        "type": "(id: string) => Promise<void>",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "getInitialEventAsync",
+        "kind": "method",
+        "type": "() => Promise<NotificationEvent | undefined>",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "getPermissionAsync",
+        "kind": "method",
+        "type": "() => Promise<PermissionState>",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "openSettingsAsync",
+        "kind": "method",
+        "type": "() => Promise<void>",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "registerAsync",
+        "kind": "method",
+        "type": "() => Promise<NotificationRegistration>",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "requestPermissionAsync",
+        "kind": "method",
+        "type": "() => Promise<PermissionState>",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "scheduleAsync",
+        "kind": "method",
+        "type": "(message: NotificationMessage, delayMs: number) => Promise<string>",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "subscribe",
+        "kind": "method",
+        "type": "(listener: (event: NotificationEvent) => void) => () => void",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "subscribeRegistrationRefresh",
+        "kind": "method",
+        "type": "(listener: (registration: NotificationRegistration) => void, onError: (error: unknown) => void) => () => void",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "supports",
+        "kind": "method",
+        "type": "(operation: NotificationOperation) => boolean",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "unregisterAsync",
+        "kind": "method",
+        "type": "() => Promise<void>",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "NotificationEvent",
+    "title": null,
+    "description": "A normalized, serializable notification lifecycle event.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/notification.ts",
+    "sourceLocation": {
+      "filePath": "src/types/notification.ts",
+      "line": 32,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "NotificationEventKind",
+      "NotificationMessage",
+      "NotificationPlatform"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "actionId",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "kind",
+        "kind": "property",
+        "type": "NotificationEventKind",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "message",
+        "kind": "property",
+        "type": "NotificationMessage",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "platform",
+        "kind": "property",
+        "type": "NotificationPlatform",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "NotificationEventKind",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/notification.ts",
+    "sourceLocation": {
+      "filePath": "src/types/notification.ts",
+      "line": 29,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "NotificationMessage",
+    "title": null,
+    "description": "Serializable content for local display and server-authorized delivery.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/notification.ts",
+    "sourceLocation": {
+      "filePath": "src/types/notification.ts",
+      "line": 22,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "body",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "data",
+        "kind": "property",
+        "type": "SerializableValue | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "id",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "title",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "NotificationOperation",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/notification.ts",
+    "sourceLocation": {
+      "filePath": "src/types/notification.ts",
+      "line": 39,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "NotificationPlatform",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/notification.ts",
+    "sourceLocation": {
+      "filePath": "src/types/notification.ts",
+      "line": 3,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "NotificationPlatformAdapter",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/features/notifications/ports/notificationPlatform.ts",
+    "sourceLocation": {
+      "filePath": "src/features/notifications/ports/notificationPlatform.ts",
+      "line": 9,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "NotificationEvent",
+      "NotificationMessage",
+      "NotificationOperation",
+      "NotificationPlatform",
+      "NotificationRegistration"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "cancelAsync",
+        "kind": "method",
+        "type": "(id: string) => Promise<void>",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "dismissAsync",
+        "kind": "method",
+        "type": "(id: string) => Promise<void>",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "getInitialEventAsync",
+        "kind": "method",
+        "type": "() => Promise<NotificationEvent | undefined>",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "platform",
+        "kind": "property",
+        "type": "NotificationPlatform",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "registerAsync",
+        "kind": "method",
+        "type": "() => Promise<NotificationRegistration>",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "scheduleAsync",
+        "kind": "method",
+        "type": "(message: NotificationMessage, delayMs: number) => Promise<string>",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "subscribe",
+        "kind": "method",
+        "type": "(listener: (event: NotificationEvent) => void) => () => void",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "subscribeRegistrationRefresh",
+        "kind": "method",
+        "type": "(listener: (registration: NotificationRegistration) => void, onError: (error: unknown) => void) => () => void",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "supports",
+        "kind": "method",
+        "type": "(operation: NotificationOperation) => boolean",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "unregisterAsync",
+        "kind": "method",
+        "type": "() => Promise<void>",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "NotificationRegistration",
+    "title": null,
+    "description": "A provider-specific identity registered for one client platform.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/notification.ts",
+    "sourceLocation": {
+      "filePath": "src/types/notification.ts",
+      "line": 16,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "NotificationPlatform",
+      "NotificationRegistrationIdentity"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "identity",
+        "kind": "property",
+        "type": "NotificationRegistrationIdentity",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "platform",
+        "kind": "property",
+        "type": "NotificationPlatform",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "NotificationRegistrationIdentity",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/notification.ts",
+    "sourceLocation": {
+      "filePath": "src/types/notification.ts",
+      "line": 5,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "NotificationUnsupportedError",
+    "title": null,
+    "description": "Explicitly reports an operation that a selected platform cannot perform.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/notification.ts",
+    "sourceLocation": {
+      "filePath": "src/types/notification.ts",
+      "line": 42,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  }
+]

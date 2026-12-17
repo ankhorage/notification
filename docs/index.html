@@ -127,7 +127,37 @@
                 <small>Overview, CLI, public API, diagrams</small>
               </button>
             </li>
-            
+            <li>
+    <button class="nav-button" type="button" data-target="src/features/notifications/adapters/expo/createExpoNotificationClient.ts">
+      src/features/notifications/adapters/expo/createExpoNotificationClient.ts
+      <small>11 functions</small>
+    </button>
+  </li><li>
+    <button class="nav-button" type="button" data-target="src/features/notifications/adapters/web/createWebNotificationClient.ts">
+      src/features/notifications/adapters/web/createWebNotificationClient.ts
+      <small>5 functions</small>
+    </button>
+  </li><li>
+    <button class="nav-button" type="button" data-target="src/features/notifications/application/createNotificationClient.ts">
+      src/features/notifications/application/createNotificationClient.ts
+      <small>4 functions</small>
+    </button>
+  </li><li>
+    <button class="nav-button" type="button" data-target="src/features/notifications/application/createNotificationSender.ts">
+      src/features/notifications/application/createNotificationSender.ts
+      <small>1 function</small>
+    </button>
+  </li><li>
+    <button class="nav-button" type="button" data-target="src/features/notifications/registrationLifecycle.test.ts">
+      src/features/notifications/registrationLifecycle.test.ts
+      <small>4 functions</small>
+    </button>
+  </li><li>
+    <button class="nav-button" type="button" data-target="src/index.test.ts">
+      src/index.test.ts
+      <small>2 functions</small>
+    </button>
+  </li>
           </ul>
         </nav>
       </aside>
@@ -137,9 +167,9 @@
     <section class="panel">
       <h2>Package overview</h2>
       <div class="summary">
-        <div><strong>0</strong><span class="muted">public exports</span></div>
+        <div><strong>12</strong><span class="muted">public exports</span></div>
         <div><strong>0</strong><span class="muted">components</span></div>
-        <div><strong>2</strong><span class="muted">modules</span></div>
+        <div><strong>14</strong><span class="muted">modules</span></div>
         <div><strong>1</strong><span class="muted">entrypoints</span></div>
       </div>
       <h3>Entrypoints</h3>
@@ -152,21 +182,463 @@
     <section class="panel"><h2>Policy</h2><p>No documentation findings.</p></section>
     <section class="panel">
       <h2>Modules</h2>
-      <article class="item" data-search="src/index.test.ts src/index.ts">
+      <article class="item" data-search="src/capabilities/index.ts src/features/notifications/capabilities/notificationCapabilities.ts CAPABILITIES">
+    <h3>src/capabilities/index.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/features/notifications/capabilities/notificationCapabilities.ts</code></p>
+    <p><strong>Exports:</strong> <code>CAPABILITIES</code></p>
+  </article><article class="item" data-search="src/expo/index.ts createExpoNotificationClient ExpoNotificationClientOptions">
+    <h3>src/expo/index.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
+    <p><strong>Exports:</strong> <code>createExpoNotificationClient</code>, <code>ExpoNotificationClientOptions</code></p>
+  </article><article class="item" data-search="src/features/notifications/adapters/expo/createExpoNotificationClient.ts src/features/notifications/application/createNotificationClient.ts src/features/notifications/ports/notificationPlatform.ts src/types/notification.ts createExpoNotificationClient ExpoNotificationClientOptions">
+    <h3>src/features/notifications/adapters/expo/createExpoNotificationClient.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/features/notifications/application/createNotificationClient.ts</code>, <code>src/features/notifications/ports/notificationPlatform.ts</code>, <code>src/types/notification.ts</code></p>
+    <p><strong>Exports:</strong> <code>createExpoNotificationClient</code>, <code>ExpoNotificationClientOptions</code></p>
+  </article><article class="item" data-search="src/features/notifications/adapters/web/createWebNotificationClient.ts src/features/notifications/application/createNotificationClient.ts src/features/notifications/ports/notificationPlatform.ts src/types/notification.ts createWebNotificationClient WebNotificationClientOptions WebNotificationEventSource">
+    <h3>src/features/notifications/adapters/web/createWebNotificationClient.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/features/notifications/application/createNotificationClient.ts</code>, <code>src/features/notifications/ports/notificationPlatform.ts</code>, <code>src/types/notification.ts</code></p>
+    <p><strong>Exports:</strong> <code>createWebNotificationClient</code>, <code>WebNotificationClientOptions</code>, <code>WebNotificationEventSource</code></p>
+  </article><article class="item" data-search="src/features/notifications/application/createNotificationClient.ts src/features/notifications/ports/notificationPlatform.ts src/types/notification.ts createNotificationClient CreateNotificationClientOptions NotificationClient">
+    <h3>src/features/notifications/application/createNotificationClient.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/features/notifications/ports/notificationPlatform.ts</code>, <code>src/types/notification.ts</code></p>
+    <p><strong>Exports:</strong> <code>createNotificationClient</code>, <code>CreateNotificationClientOptions</code>, <code>NotificationClient</code></p>
+  </article><article class="item" data-search="src/features/notifications/application/createNotificationSender.ts src/types/notification.ts createNotificationSender NotificationSender NotificationTransport NotificationTransportRequest NotificationTransportResult">
+    <h3>src/features/notifications/application/createNotificationSender.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/types/notification.ts</code></p>
+    <p><strong>Exports:</strong> <code>createNotificationSender</code>, <code>NotificationSender</code>, <code>NotificationTransport</code>, <code>NotificationTransportRequest</code>, <code>NotificationTransportResult</code></p>
+  </article><article class="item" data-search="src/features/notifications/capabilities/notificationCapabilities.ts notificationCapabilities">
+    <h3>src/features/notifications/capabilities/notificationCapabilities.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
+    <p><strong>Exports:</strong> <code>notificationCapabilities</code></p>
+  </article><article class="item" data-search="src/features/notifications/ports/notificationPlatform.ts src/types/notification.ts NotificationPlatformAdapter">
+    <h3>src/features/notifications/ports/notificationPlatform.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/types/notification.ts</code></p>
+    <p><strong>Exports:</strong> <code>NotificationPlatformAdapter</code></p>
+  </article><article class="item" data-search="src/features/notifications/registrationLifecycle.test.ts src/expo/index.ts src/web/index.ts">
+    <h3>src/features/notifications/registrationLifecycle.test.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/expo/index.ts</code>, <code>src/web/index.ts</code></p>
+    <p><strong>Exports:</strong> <span class="empty">None</span></p>
+  </article><article class="item" data-search="src/index.test.ts src/capabilities/index.ts src/expo/index.ts src/index.ts src/server/index.ts src/web/index.ts">
     <h3>src/index.test.ts</h3>
     <p class="muted">Referenced module</p>
-    <p><strong>Dependencies:</strong> <code>src/index.ts</code></p>
+    <p><strong>Dependencies:</strong> <code>src/capabilities/index.ts</code>, <code>src/expo/index.ts</code>, <code>src/index.ts</code>, <code>src/server/index.ts</code>, <code>src/web/index.ts</code></p>
     <p><strong>Exports:</strong> <span class="empty">None</span></p>
-  </article><article class="item" data-search="src/index.ts">
+  </article><article class="item" data-search="src/index.ts createNotificationClient CreateNotificationClientOptions NotificationClient NotificationEvent NotificationEventKind NotificationMessage NotificationOperation NotificationPlatform NotificationPlatformAdapter NotificationRegistration NotificationRegistrationIdentity NotificationUnsupportedError">
     <h3>src/index.ts</h3>
     <p class="muted">Configured entrypoint</p>
     <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
-    <p><strong>Exports:</strong> <span class="empty">None</span></p>
+    <p><strong>Exports:</strong> <code>createNotificationClient</code>, <code>CreateNotificationClientOptions</code>, <code>NotificationClient</code>, <code>NotificationEvent</code>, <code>NotificationEventKind</code>, <code>NotificationMessage</code>, <code>NotificationOperation</code>, <code>NotificationPlatform</code>, <code>NotificationPlatformAdapter</code>, <code>NotificationRegistration</code>, <code>NotificationRegistrationIdentity</code>, <code>NotificationUnsupportedError</code></p>
+  </article><article class="item" data-search="src/server/index.ts createNotificationSender NotificationSender NotificationTransport NotificationTransportRequest NotificationTransportResult">
+    <h3>src/server/index.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
+    <p><strong>Exports:</strong> <code>createNotificationSender</code>, <code>NotificationSender</code>, <code>NotificationTransport</code>, <code>NotificationTransportRequest</code>, <code>NotificationTransportResult</code></p>
+  </article><article class="item" data-search="src/types/notification.ts NotificationEvent NotificationEventKind NotificationMessage NotificationOperation NotificationPlatform NotificationRegistration NotificationRegistrationIdentity NotificationUnsupportedError">
+    <h3>src/types/notification.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
+    <p><strong>Exports:</strong> <code>NotificationEvent</code>, <code>NotificationEventKind</code>, <code>NotificationMessage</code>, <code>NotificationOperation</code>, <code>NotificationPlatform</code>, <code>NotificationRegistration</code>, <code>NotificationRegistrationIdentity</code>, <code>NotificationUnsupportedError</code></p>
+  </article><article class="item" data-search="src/web/index.ts createWebNotificationClient WebNotificationClientOptions WebNotificationEventSource">
+    <h3>src/web/index.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
+    <p><strong>Exports:</strong> <code>createWebNotificationClient</code>, <code>WebNotificationClientOptions</code>, <code>WebNotificationEventSource</code></p>
   </article>
     </section>
     <section class="panel">
       <h2>Public API</h2>
       
+            <section>
+              <h3>src/features/notifications/application/createNotificationClient.ts</h3>
+              <article class="item" id="symbol-createnotificationclient" data-search="createNotificationClient  function src/features/notifications/application/createNotificationClient.ts Creates a notification client that delegates permission state to the canonical&#10;permissions owner and platform work to an isolated adapter. CreateNotificationClientOptions NotificationClient (options: CreateNotificationClientOptions) =&gt; NotificationClient">
+    <h4>createNotificationClient</h4>
+    
+    <p class="muted">function • <code>src/features/notifications/application/createNotificationClient.ts:41:1</code></p>
+    <p>Creates a notification client that delegates permission state to the canonical
+permissions owner and platform work to an isolated adapter.</p>
+    
+    <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
+    <div><strong>Related symbols:</strong> <ul class="chips"><li class="chip">CreateNotificationClientOptions</li><li class="chip">NotificationClient</li></ul></div>
+    <div>
+        <h5>Signature</h5>
+        <pre>(options: CreateNotificationClientOptions) =&gt; NotificationClient</pre>
+        <table>
+                <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
+                <tbody>
+                  <tr>
+                        <td><code>options</code></td>
+                        <td><code>CreateNotificationClientOptions</code></td>
+                        <td>yes</td>
+                        <td></td>
+                      </tr>
+                </tbody>
+              </table>
+        <p><strong>Returns:</strong> <code>NotificationClient</code></p>
+      </div>
+    
+  </article><article class="item" id="symbol-createnotificationclientoptions" data-search="CreateNotificationClientOptions  type src/features/notifications/application/createNotificationClient.ts  NotificationPlatformAdapter">
+    <h4>CreateNotificationClientOptions</h4>
+    
+    <p class="muted">type • <code>src/features/notifications/application/createNotificationClient.ts:32:1</code></p>
+    
+    
+    <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
+    <div><strong>Related symbols:</strong> <ul class="chips"><li class="chip">NotificationPlatformAdapter</li></ul></div>
+    
+    <table>
+    <thead><tr><th>Member</th><th>Kind</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr>
+            <td><code>permissionClient</code></td>
+            <td>property</td>
+            <td><code>PermissionClient</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>platform</code></td>
+            <td>property</td>
+            <td><code>NotificationPlatformAdapter</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr>
+    </tbody>
+  </table>
+  </article><article class="item" id="symbol-notificationclient" data-search="NotificationClient  type src/features/notifications/application/createNotificationClient.ts The permission-aware client API available to application code. NotificationEvent NotificationMessage NotificationOperation NotificationRegistration">
+    <h4>NotificationClient</h4>
+    
+    <p class="muted">type • <code>src/features/notifications/application/createNotificationClient.ts:14:1</code></p>
+    <p>The permission-aware client API available to application code.</p>
+    
+    <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
+    <div><strong>Related symbols:</strong> <ul class="chips"><li class="chip">NotificationEvent</li><li class="chip">NotificationMessage</li><li class="chip">NotificationOperation</li><li class="chip">NotificationRegistration</li></ul></div>
+    
+    <table>
+    <thead><tr><th>Member</th><th>Kind</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr>
+            <td><code>cancelAsync</code></td>
+            <td>method</td>
+            <td><code>(id: string) =&gt; Promise&lt;void&gt;</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>dismissAsync</code></td>
+            <td>method</td>
+            <td><code>(id: string) =&gt; Promise&lt;void&gt;</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>getInitialEventAsync</code></td>
+            <td>method</td>
+            <td><code>() =&gt; Promise&lt;NotificationEvent | undefined&gt;</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>getPermissionAsync</code></td>
+            <td>method</td>
+            <td><code>() =&gt; Promise&lt;PermissionState&gt;</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>openSettingsAsync</code></td>
+            <td>method</td>
+            <td><code>() =&gt; Promise&lt;void&gt;</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>registerAsync</code></td>
+            <td>method</td>
+            <td><code>() =&gt; Promise&lt;NotificationRegistration&gt;</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>requestPermissionAsync</code></td>
+            <td>method</td>
+            <td><code>() =&gt; Promise&lt;PermissionState&gt;</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>scheduleAsync</code></td>
+            <td>method</td>
+            <td><code>(message: NotificationMessage, delayMs: number) =&gt; Promise&lt;string&gt;</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>subscribe</code></td>
+            <td>method</td>
+            <td><code>(listener: (event: NotificationEvent) =&gt; void) =&gt; () =&gt; void</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>subscribeRegistrationRefresh</code></td>
+            <td>method</td>
+            <td><code>(listener: (registration: NotificationRegistration) =&gt; void, onError: (error: unknown) =&gt; void) =&gt; () =&gt; void</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>supports</code></td>
+            <td>method</td>
+            <td><code>(operation: NotificationOperation) =&gt; boolean</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>unregisterAsync</code></td>
+            <td>method</td>
+            <td><code>() =&gt; Promise&lt;void&gt;</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr>
+    </tbody>
+  </table>
+  </article>
+            </section>
+            <section>
+              <h3>src/features/notifications/ports/notificationPlatform.ts</h3>
+              <article class="item" id="symbol-notificationplatformadapter" data-search="NotificationPlatformAdapter  type src/features/notifications/ports/notificationPlatform.ts  NotificationEvent NotificationMessage NotificationOperation NotificationPlatform NotificationRegistration">
+    <h4>NotificationPlatformAdapter</h4>
+    
+    <p class="muted">type • <code>src/features/notifications/ports/notificationPlatform.ts:9:1</code></p>
+    
+    
+    <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
+    <div><strong>Related symbols:</strong> <ul class="chips"><li class="chip">NotificationEvent</li><li class="chip">NotificationMessage</li><li class="chip">NotificationOperation</li><li class="chip">NotificationPlatform</li><li class="chip">NotificationRegistration</li></ul></div>
+    
+    <table>
+    <thead><tr><th>Member</th><th>Kind</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr>
+            <td><code>cancelAsync</code></td>
+            <td>method</td>
+            <td><code>(id: string) =&gt; Promise&lt;void&gt;</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>dismissAsync</code></td>
+            <td>method</td>
+            <td><code>(id: string) =&gt; Promise&lt;void&gt;</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>getInitialEventAsync</code></td>
+            <td>method</td>
+            <td><code>() =&gt; Promise&lt;NotificationEvent | undefined&gt;</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>platform</code></td>
+            <td>property</td>
+            <td><code>NotificationPlatform</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>registerAsync</code></td>
+            <td>method</td>
+            <td><code>() =&gt; Promise&lt;NotificationRegistration&gt;</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>scheduleAsync</code></td>
+            <td>method</td>
+            <td><code>(message: NotificationMessage, delayMs: number) =&gt; Promise&lt;string&gt;</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>subscribe</code></td>
+            <td>method</td>
+            <td><code>(listener: (event: NotificationEvent) =&gt; void) =&gt; () =&gt; void</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>subscribeRegistrationRefresh</code></td>
+            <td>method</td>
+            <td><code>(listener: (registration: NotificationRegistration) =&gt; void, onError: (error: unknown) =&gt; void) =&gt; () =&gt; void</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>supports</code></td>
+            <td>method</td>
+            <td><code>(operation: NotificationOperation) =&gt; boolean</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>unregisterAsync</code></td>
+            <td>method</td>
+            <td><code>() =&gt; Promise&lt;void&gt;</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr>
+    </tbody>
+  </table>
+  </article>
+            </section>
+            <section>
+              <h3>src/types/notification.ts</h3>
+              <article class="item" id="symbol-notificationevent" data-search="NotificationEvent  type src/types/notification.ts A normalized, serializable notification lifecycle event. NotificationEventKind NotificationMessage NotificationPlatform">
+    <h4>NotificationEvent</h4>
+    
+    <p class="muted">type • <code>src/types/notification.ts:32:1</code></p>
+    <p>A normalized, serializable notification lifecycle event.</p>
+    
+    <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
+    <div><strong>Related symbols:</strong> <ul class="chips"><li class="chip">NotificationEventKind</li><li class="chip">NotificationMessage</li><li class="chip">NotificationPlatform</li></ul></div>
+    
+    <table>
+    <thead><tr><th>Member</th><th>Kind</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr>
+            <td><code>actionId</code></td>
+            <td>property</td>
+            <td><code>string | undefined</code></td>
+            <td>no</td>
+            <td></td>
+          </tr><tr>
+            <td><code>kind</code></td>
+            <td>property</td>
+            <td><code>NotificationEventKind</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>message</code></td>
+            <td>property</td>
+            <td><code>NotificationMessage</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>platform</code></td>
+            <td>property</td>
+            <td><code>NotificationPlatform</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr>
+    </tbody>
+  </table>
+  </article><article class="item" id="symbol-notificationeventkind" data-search="NotificationEventKind  unknown src/types/notification.ts ">
+    <h4>NotificationEventKind</h4>
+    
+    <p class="muted">unknown • <code>src/types/notification.ts:29:1</code></p>
+    
+    
+    <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
+    <div><strong>Related symbols:</strong> <span class="empty">None</span></div>
+    
+    
+  </article><article class="item" id="symbol-notificationmessage" data-search="NotificationMessage  type src/types/notification.ts Serializable content for local display and server-authorized delivery.">
+    <h4>NotificationMessage</h4>
+    
+    <p class="muted">type • <code>src/types/notification.ts:22:1</code></p>
+    <p>Serializable content for local display and server-authorized delivery.</p>
+    
+    <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
+    <div><strong>Related symbols:</strong> <span class="empty">None</span></div>
+    
+    <table>
+    <thead><tr><th>Member</th><th>Kind</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr>
+            <td><code>body</code></td>
+            <td>property</td>
+            <td><code>string</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>data</code></td>
+            <td>property</td>
+            <td><code>SerializableValue | undefined</code></td>
+            <td>no</td>
+            <td></td>
+          </tr><tr>
+            <td><code>id</code></td>
+            <td>property</td>
+            <td><code>string | undefined</code></td>
+            <td>no</td>
+            <td></td>
+          </tr><tr>
+            <td><code>title</code></td>
+            <td>property</td>
+            <td><code>string</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr>
+    </tbody>
+  </table>
+  </article><article class="item" id="symbol-notificationoperation" data-search="NotificationOperation  unknown src/types/notification.ts ">
+    <h4>NotificationOperation</h4>
+    
+    <p class="muted">unknown • <code>src/types/notification.ts:39:1</code></p>
+    
+    
+    <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
+    <div><strong>Related symbols:</strong> <span class="empty">None</span></div>
+    
+    
+  </article><article class="item" id="symbol-notificationplatform" data-search="NotificationPlatform  unknown src/types/notification.ts ">
+    <h4>NotificationPlatform</h4>
+    
+    <p class="muted">unknown • <code>src/types/notification.ts:3:1</code></p>
+    
+    
+    <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
+    <div><strong>Related symbols:</strong> <span class="empty">None</span></div>
+    
+    
+  </article><article class="item" id="symbol-notificationregistration" data-search="NotificationRegistration  type src/types/notification.ts A provider-specific identity registered for one client platform. NotificationPlatform NotificationRegistrationIdentity">
+    <h4>NotificationRegistration</h4>
+    
+    <p class="muted">type • <code>src/types/notification.ts:16:1</code></p>
+    <p>A provider-specific identity registered for one client platform.</p>
+    
+    <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
+    <div><strong>Related symbols:</strong> <ul class="chips"><li class="chip">NotificationPlatform</li><li class="chip">NotificationRegistrationIdentity</li></ul></div>
+    
+    <table>
+    <thead><tr><th>Member</th><th>Kind</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr>
+            <td><code>identity</code></td>
+            <td>property</td>
+            <td><code>NotificationRegistrationIdentity</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>platform</code></td>
+            <td>property</td>
+            <td><code>NotificationPlatform</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr>
+    </tbody>
+  </table>
+  </article><article class="item" id="symbol-notificationregistrationidentity" data-search="NotificationRegistrationIdentity  unknown src/types/notification.ts ">
+    <h4>NotificationRegistrationIdentity</h4>
+    
+    <p class="muted">unknown • <code>src/types/notification.ts:5:1</code></p>
+    
+    
+    <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
+    <div><strong>Related symbols:</strong> <span class="empty">None</span></div>
+    
+    
+  </article><article class="item" id="symbol-notificationunsupportederror" data-search="NotificationUnsupportedError  type src/types/notification.ts Explicitly reports an operation that a selected platform cannot perform.">
+    <h4>NotificationUnsupportedError</h4>
+    
+    <p class="muted">type • <code>src/types/notification.ts:42:1</code></p>
+    <p>Explicitly reports an operation that a selected platform cannot perform.</p>
+    
+    <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
+    <div><strong>Related symbols:</strong> <span class="empty">None</span></div>
+    
+    
+  </article>
+            </section>
     </section>
     <section class="panel">
       <h2>Component registry</h2>
@@ -181,10 +653,51 @@
   package__ankhorage_notification[&quot;Ankhorage Notification&quot;]
   entrypoint_src_index_ts[&quot;src/index.ts&quot;]
   package__ankhorage_notification --&gt; entrypoint_src_index_ts
+  module_src_capabilities_index_ts[&quot;src/capabilities/index.ts&quot;]
+  package__ankhorage_notification -.-&gt; module_src_capabilities_index_ts
+  module_src_capabilities_index_ts --&gt; module_src_features_notifications_capabilities_notificationCapabilities_ts
+  module_src_expo_index_ts[&quot;src/expo/index.ts&quot;]
+  package__ankhorage_notification -.-&gt; module_src_expo_index_ts
+  module_src_features_notifications_adapters_expo_createExpoNotificationClient_ts[&quot;src/features/notifications/adapters/expo/createExpoNotificationClient.ts&quot;]
+  package__ankhorage_notification -.-&gt; module_src_features_notifications_adapters_expo_createExpoNotificationClient_ts
+  module_src_features_notifications_adapters_expo_createExpoNotificationClient_ts --&gt; module_src_features_notifications_application_createNotificationClient_ts
+  module_src_features_notifications_adapters_expo_createExpoNotificationClient_ts --&gt; module_src_features_notifications_ports_notificationPlatform_ts
+  module_src_features_notifications_adapters_expo_createExpoNotificationClient_ts --&gt; module_src_types_notification_ts
+  module_src_features_notifications_adapters_web_createWebNotificationClient_ts[&quot;src/features/notifications/adapters/web/createWebNotificationClient.ts&quot;]
+  package__ankhorage_notification -.-&gt; module_src_features_notifications_adapters_web_createWebNotificationClient_ts
+  module_src_features_notifications_adapters_web_createWebNotificationClient_ts --&gt; module_src_features_notifications_application_createNotificationClient_ts
+  module_src_features_notifications_adapters_web_createWebNotificationClient_ts --&gt; module_src_features_notifications_ports_notificationPlatform_ts
+  module_src_features_notifications_adapters_web_createWebNotificationClient_ts --&gt; module_src_types_notification_ts
+  module_src_features_notifications_application_createNotificationClient_ts[&quot;src/features/notifications/application/createNotificationClient.ts&quot;]
+  package__ankhorage_notification -.-&gt; module_src_features_notifications_application_createNotificationClient_ts
+  module_src_features_notifications_application_createNotificationClient_ts --&gt; module_src_features_notifications_ports_notificationPlatform_ts
+  module_src_features_notifications_application_createNotificationClient_ts --&gt; module_src_types_notification_ts
+  module_src_features_notifications_application_createNotificationSender_ts[&quot;src/features/notifications/application/createNotificationSender.ts&quot;]
+  package__ankhorage_notification -.-&gt; module_src_features_notifications_application_createNotificationSender_ts
+  module_src_features_notifications_application_createNotificationSender_ts --&gt; module_src_types_notification_ts
+  module_src_features_notifications_capabilities_notificationCapabilities_ts[&quot;src/features/notifications/capabilities/notificationCapabilities.ts&quot;]
+  package__ankhorage_notification -.-&gt; module_src_features_notifications_capabilities_notificationCapabilities_ts
+  module_src_features_notifications_ports_notificationPlatform_ts[&quot;src/features/notifications/ports/notificationPlatform.ts&quot;]
+  package__ankhorage_notification -.-&gt; module_src_features_notifications_ports_notificationPlatform_ts
+  module_src_features_notifications_ports_notificationPlatform_ts --&gt; module_src_types_notification_ts
+  module_src_features_notifications_registrationLifecycle_test_ts[&quot;src/features/notifications/registrationLifecycle.test.ts&quot;]
+  package__ankhorage_notification -.-&gt; module_src_features_notifications_registrationLifecycle_test_ts
+  module_src_features_notifications_registrationLifecycle_test_ts --&gt; module_src_expo_index_ts
+  module_src_features_notifications_registrationLifecycle_test_ts --&gt; module_src_web_index_ts
   module_src_index_test_ts[&quot;src/index.test.ts&quot;]
   package__ankhorage_notification -.-&gt; module_src_index_test_ts
+  module_src_index_test_ts --&gt; module_src_capabilities_index_ts
+  module_src_index_test_ts --&gt; module_src_expo_index_ts
   module_src_index_test_ts --&gt; module_src_index_ts
+  module_src_index_test_ts --&gt; module_src_server_index_ts
+  module_src_index_test_ts --&gt; module_src_web_index_ts
   module_src_index_ts[&quot;src/index.ts&quot;]
+  module_src_server_index_ts[&quot;src/server/index.ts&quot;]
+  package__ankhorage_notification -.-&gt; module_src_server_index_ts
+  module_src_types_notification_ts[&quot;src/types/notification.ts&quot;]
+  package__ankhorage_notification -.-&gt; module_src_types_notification_ts
+  module_src_web_index_ts[&quot;src/web/index.ts&quot;]
+  package__ankhorage_notification -.-&gt; module_src_web_index_ts
 </div>
     <details>
       <summary>View Mermaid source</summary>
@@ -192,40 +705,245 @@
   package__ankhorage_notification[&quot;Ankhorage Notification&quot;]
   entrypoint_src_index_ts[&quot;src/index.ts&quot;]
   package__ankhorage_notification --&gt; entrypoint_src_index_ts
+  module_src_capabilities_index_ts[&quot;src/capabilities/index.ts&quot;]
+  package__ankhorage_notification -.-&gt; module_src_capabilities_index_ts
+  module_src_capabilities_index_ts --&gt; module_src_features_notifications_capabilities_notificationCapabilities_ts
+  module_src_expo_index_ts[&quot;src/expo/index.ts&quot;]
+  package__ankhorage_notification -.-&gt; module_src_expo_index_ts
+  module_src_features_notifications_adapters_expo_createExpoNotificationClient_ts[&quot;src/features/notifications/adapters/expo/createExpoNotificationClient.ts&quot;]
+  package__ankhorage_notification -.-&gt; module_src_features_notifications_adapters_expo_createExpoNotificationClient_ts
+  module_src_features_notifications_adapters_expo_createExpoNotificationClient_ts --&gt; module_src_features_notifications_application_createNotificationClient_ts
+  module_src_features_notifications_adapters_expo_createExpoNotificationClient_ts --&gt; module_src_features_notifications_ports_notificationPlatform_ts
+  module_src_features_notifications_adapters_expo_createExpoNotificationClient_ts --&gt; module_src_types_notification_ts
+  module_src_features_notifications_adapters_web_createWebNotificationClient_ts[&quot;src/features/notifications/adapters/web/createWebNotificationClient.ts&quot;]
+  package__ankhorage_notification -.-&gt; module_src_features_notifications_adapters_web_createWebNotificationClient_ts
+  module_src_features_notifications_adapters_web_createWebNotificationClient_ts --&gt; module_src_features_notifications_application_createNotificationClient_ts
+  module_src_features_notifications_adapters_web_createWebNotificationClient_ts --&gt; module_src_features_notifications_ports_notificationPlatform_ts
+  module_src_features_notifications_adapters_web_createWebNotificationClient_ts --&gt; module_src_types_notification_ts
+  module_src_features_notifications_application_createNotificationClient_ts[&quot;src/features/notifications/application/createNotificationClient.ts&quot;]
+  package__ankhorage_notification -.-&gt; module_src_features_notifications_application_createNotificationClient_ts
+  module_src_features_notifications_application_createNotificationClient_ts --&gt; module_src_features_notifications_ports_notificationPlatform_ts
+  module_src_features_notifications_application_createNotificationClient_ts --&gt; module_src_types_notification_ts
+  module_src_features_notifications_application_createNotificationSender_ts[&quot;src/features/notifications/application/createNotificationSender.ts&quot;]
+  package__ankhorage_notification -.-&gt; module_src_features_notifications_application_createNotificationSender_ts
+  module_src_features_notifications_application_createNotificationSender_ts --&gt; module_src_types_notification_ts
+  module_src_features_notifications_capabilities_notificationCapabilities_ts[&quot;src/features/notifications/capabilities/notificationCapabilities.ts&quot;]
+  package__ankhorage_notification -.-&gt; module_src_features_notifications_capabilities_notificationCapabilities_ts
+  module_src_features_notifications_ports_notificationPlatform_ts[&quot;src/features/notifications/ports/notificationPlatform.ts&quot;]
+  package__ankhorage_notification -.-&gt; module_src_features_notifications_ports_notificationPlatform_ts
+  module_src_features_notifications_ports_notificationPlatform_ts --&gt; module_src_types_notification_ts
+  module_src_features_notifications_registrationLifecycle_test_ts[&quot;src/features/notifications/registrationLifecycle.test.ts&quot;]
+  package__ankhorage_notification -.-&gt; module_src_features_notifications_registrationLifecycle_test_ts
+  module_src_features_notifications_registrationLifecycle_test_ts --&gt; module_src_expo_index_ts
+  module_src_features_notifications_registrationLifecycle_test_ts --&gt; module_src_web_index_ts
   module_src_index_test_ts[&quot;src/index.test.ts&quot;]
   package__ankhorage_notification -.-&gt; module_src_index_test_ts
+  module_src_index_test_ts --&gt; module_src_capabilities_index_ts
+  module_src_index_test_ts --&gt; module_src_expo_index_ts
   module_src_index_test_ts --&gt; module_src_index_ts
+  module_src_index_test_ts --&gt; module_src_server_index_ts
+  module_src_index_test_ts --&gt; module_src_web_index_ts
   module_src_index_ts[&quot;src/index.ts&quot;]
+  module_src_server_index_ts[&quot;src/server/index.ts&quot;]
+  package__ankhorage_notification -.-&gt; module_src_server_index_ts
+  module_src_types_notification_ts[&quot;src/types/notification.ts&quot;]
+  package__ankhorage_notification -.-&gt; module_src_types_notification_ts
+  module_src_web_index_ts[&quot;src/web/index.ts&quot;]
+  package__ankhorage_notification -.-&gt; module_src_web_index_ts
 </pre>
     </details>
   </article><article class="item" data-search="Module relationships diagrams/module-relationships.mmd">
     <h3>Module relationships</h3>
     <p class="muted"><code>diagrams/module-relationships.mmd</code></p>
     <div class="mermaid">graph LR
+  module_src_capabilities_index_ts[&quot;src/capabilities/index.ts&quot;]
+  module_src_expo_index_ts[&quot;src/expo/index.ts&quot;]
+  module_src_features_notifications_adapters_expo_createExpoNotificationClient_ts[&quot;src/features/notifications/adapters/expo/createExpoNotificationClient.ts&quot;]
+  module_src_features_notifications_adapters_web_createWebNotificationClient_ts[&quot;src/features/notifications/adapters/web/createWebNotificationClient.ts&quot;]
+  module_src_features_notifications_application_createNotificationClient_ts[&quot;src/features/notifications/application/createNotificationClient.ts&quot;]
+  module_src_features_notifications_application_createNotificationSender_ts[&quot;src/features/notifications/application/createNotificationSender.ts&quot;]
+  module_src_features_notifications_capabilities_notificationCapabilities_ts[&quot;src/features/notifications/capabilities/notificationCapabilities.ts&quot;]
+  module_src_features_notifications_ports_notificationPlatform_ts[&quot;src/features/notifications/ports/notificationPlatform.ts&quot;]
+  module_src_features_notifications_registrationLifecycle_test_ts[&quot;src/features/notifications/registrationLifecycle.test.ts&quot;]
   module_src_index_test_ts[&quot;src/index.test.ts&quot;]
   module_src_index_ts[&quot;src/index.ts&quot;]
+  module_src_server_index_ts[&quot;src/server/index.ts&quot;]
+  module_src_types_notification_ts[&quot;src/types/notification.ts&quot;]
+  module_src_web_index_ts[&quot;src/web/index.ts&quot;]
+  module_src_capabilities_index_ts --&gt; module_src_features_notifications_capabilities_notificationCapabilities_ts
+  module_src_features_notifications_adapters_expo_createExpoNotificationClient_ts --&gt; module_src_features_notifications_application_createNotificationClient_ts
+  module_src_features_notifications_adapters_expo_createExpoNotificationClient_ts --&gt; module_src_features_notifications_ports_notificationPlatform_ts
+  module_src_features_notifications_adapters_expo_createExpoNotificationClient_ts --&gt; module_src_types_notification_ts
+  module_src_features_notifications_adapters_web_createWebNotificationClient_ts --&gt; module_src_features_notifications_application_createNotificationClient_ts
+  module_src_features_notifications_adapters_web_createWebNotificationClient_ts --&gt; module_src_features_notifications_ports_notificationPlatform_ts
+  module_src_features_notifications_adapters_web_createWebNotificationClient_ts --&gt; module_src_types_notification_ts
+  module_src_features_notifications_application_createNotificationClient_ts --&gt; module_src_features_notifications_ports_notificationPlatform_ts
+  module_src_features_notifications_application_createNotificationClient_ts --&gt; module_src_types_notification_ts
+  module_src_features_notifications_application_createNotificationSender_ts --&gt; module_src_types_notification_ts
+  module_src_features_notifications_ports_notificationPlatform_ts --&gt; module_src_types_notification_ts
+  module_src_features_notifications_registrationLifecycle_test_ts --&gt; module_src_expo_index_ts
+  module_src_features_notifications_registrationLifecycle_test_ts --&gt; module_src_web_index_ts
+  module_src_index_test_ts --&gt; module_src_capabilities_index_ts
+  module_src_index_test_ts --&gt; module_src_expo_index_ts
   module_src_index_test_ts --&gt; module_src_index_ts
+  module_src_index_test_ts --&gt; module_src_server_index_ts
+  module_src_index_test_ts --&gt; module_src_web_index_ts
 </div>
     <details>
       <summary>View Mermaid source</summary>
       <pre>graph LR
+  module_src_capabilities_index_ts[&quot;src/capabilities/index.ts&quot;]
+  module_src_expo_index_ts[&quot;src/expo/index.ts&quot;]
+  module_src_features_notifications_adapters_expo_createExpoNotificationClient_ts[&quot;src/features/notifications/adapters/expo/createExpoNotificationClient.ts&quot;]
+  module_src_features_notifications_adapters_web_createWebNotificationClient_ts[&quot;src/features/notifications/adapters/web/createWebNotificationClient.ts&quot;]
+  module_src_features_notifications_application_createNotificationClient_ts[&quot;src/features/notifications/application/createNotificationClient.ts&quot;]
+  module_src_features_notifications_application_createNotificationSender_ts[&quot;src/features/notifications/application/createNotificationSender.ts&quot;]
+  module_src_features_notifications_capabilities_notificationCapabilities_ts[&quot;src/features/notifications/capabilities/notificationCapabilities.ts&quot;]
+  module_src_features_notifications_ports_notificationPlatform_ts[&quot;src/features/notifications/ports/notificationPlatform.ts&quot;]
+  module_src_features_notifications_registrationLifecycle_test_ts[&quot;src/features/notifications/registrationLifecycle.test.ts&quot;]
   module_src_index_test_ts[&quot;src/index.test.ts&quot;]
   module_src_index_ts[&quot;src/index.ts&quot;]
+  module_src_server_index_ts[&quot;src/server/index.ts&quot;]
+  module_src_types_notification_ts[&quot;src/types/notification.ts&quot;]
+  module_src_web_index_ts[&quot;src/web/index.ts&quot;]
+  module_src_capabilities_index_ts --&gt; module_src_features_notifications_capabilities_notificationCapabilities_ts
+  module_src_features_notifications_adapters_expo_createExpoNotificationClient_ts --&gt; module_src_features_notifications_application_createNotificationClient_ts
+  module_src_features_notifications_adapters_expo_createExpoNotificationClient_ts --&gt; module_src_features_notifications_ports_notificationPlatform_ts
+  module_src_features_notifications_adapters_expo_createExpoNotificationClient_ts --&gt; module_src_types_notification_ts
+  module_src_features_notifications_adapters_web_createWebNotificationClient_ts --&gt; module_src_features_notifications_application_createNotificationClient_ts
+  module_src_features_notifications_adapters_web_createWebNotificationClient_ts --&gt; module_src_features_notifications_ports_notificationPlatform_ts
+  module_src_features_notifications_adapters_web_createWebNotificationClient_ts --&gt; module_src_types_notification_ts
+  module_src_features_notifications_application_createNotificationClient_ts --&gt; module_src_features_notifications_ports_notificationPlatform_ts
+  module_src_features_notifications_application_createNotificationClient_ts --&gt; module_src_types_notification_ts
+  module_src_features_notifications_application_createNotificationSender_ts --&gt; module_src_types_notification_ts
+  module_src_features_notifications_ports_notificationPlatform_ts --&gt; module_src_types_notification_ts
+  module_src_features_notifications_registrationLifecycle_test_ts --&gt; module_src_expo_index_ts
+  module_src_features_notifications_registrationLifecycle_test_ts --&gt; module_src_web_index_ts
+  module_src_index_test_ts --&gt; module_src_capabilities_index_ts
+  module_src_index_test_ts --&gt; module_src_expo_index_ts
   module_src_index_test_ts --&gt; module_src_index_ts
+  module_src_index_test_ts --&gt; module_src_server_index_ts
+  module_src_index_test_ts --&gt; module_src_web_index_ts
 </pre>
     </details>
   </article><article class="item" data-search="Export graph diagrams/export-graph.mmd">
     <h3>Export graph</h3>
     <p class="muted"><code>diagrams/export-graph.mmd</code></p>
     <div class="mermaid">graph LR
+  module_src_capabilities_index_ts[&quot;src/capabilities/index.ts&quot;]
+  module_src_expo_index_ts[&quot;src/expo/index.ts&quot;]
+  module_src_features_notifications_adapters_expo_createExpoNotificationClient_ts[&quot;src/features/notifications/adapters/expo/createExpoNotificationClient.ts&quot;]
+  module_src_features_notifications_adapters_web_createWebNotificationClient_ts[&quot;src/features/notifications/adapters/web/createWebNotificationClient.ts&quot;]
+  module_src_features_notifications_application_createNotificationClient_ts[&quot;src/features/notifications/application/createNotificationClient.ts&quot;]
+  module_src_features_notifications_application_createNotificationSender_ts[&quot;src/features/notifications/application/createNotificationSender.ts&quot;]
+  module_src_features_notifications_capabilities_notificationCapabilities_ts[&quot;src/features/notifications/capabilities/notificationCapabilities.ts&quot;]
+  module_src_features_notifications_ports_notificationPlatform_ts[&quot;src/features/notifications/ports/notificationPlatform.ts&quot;]
+  module_src_features_notifications_registrationLifecycle_test_ts[&quot;src/features/notifications/registrationLifecycle.test.ts&quot;]
   module_src_index_test_ts[&quot;src/index.test.ts&quot;]
   module_src_index_ts[&quot;src/index.ts&quot;]
+  module_src_server_index_ts[&quot;src/server/index.ts&quot;]
+  module_src_types_notification_ts[&quot;src/types/notification.ts&quot;]
+  module_src_web_index_ts[&quot;src/web/index.ts&quot;]
+  export_createNotificationClient[&quot;createNotificationClient&quot;]
+  module_src_features_notifications_application_createNotificationClient_ts --&gt; export_createNotificationClient
+  export_createNotificationClient -.-&gt; export_CreateNotificationClientOptions
+  export_createNotificationClient -.-&gt; export_NotificationClient
+  export_CreateNotificationClientOptions[&quot;CreateNotificationClientOptions&quot;]
+  module_src_features_notifications_application_createNotificationClient_ts --&gt; export_CreateNotificationClientOptions
+  export_CreateNotificationClientOptions -.-&gt; export_NotificationPlatformAdapter
+  export_NotificationClient[&quot;NotificationClient&quot;]
+  module_src_features_notifications_application_createNotificationClient_ts --&gt; export_NotificationClient
+  export_NotificationClient -.-&gt; export_NotificationEvent
+  export_NotificationClient -.-&gt; export_NotificationMessage
+  export_NotificationClient -.-&gt; export_NotificationOperation
+  export_NotificationClient -.-&gt; export_NotificationRegistration
+  export_NotificationEvent[&quot;NotificationEvent&quot;]
+  module_src_types_notification_ts --&gt; export_NotificationEvent
+  export_NotificationEvent -.-&gt; export_NotificationEventKind
+  export_NotificationEvent -.-&gt; export_NotificationMessage
+  export_NotificationEvent -.-&gt; export_NotificationPlatform
+  export_NotificationEventKind[&quot;NotificationEventKind&quot;]
+  module_src_types_notification_ts --&gt; export_NotificationEventKind
+  export_NotificationMessage[&quot;NotificationMessage&quot;]
+  module_src_types_notification_ts --&gt; export_NotificationMessage
+  export_NotificationOperation[&quot;NotificationOperation&quot;]
+  module_src_types_notification_ts --&gt; export_NotificationOperation
+  export_NotificationPlatform[&quot;NotificationPlatform&quot;]
+  module_src_types_notification_ts --&gt; export_NotificationPlatform
+  export_NotificationPlatformAdapter[&quot;NotificationPlatformAdapter&quot;]
+  module_src_features_notifications_ports_notificationPlatform_ts --&gt; export_NotificationPlatformAdapter
+  export_NotificationPlatformAdapter -.-&gt; export_NotificationEvent
+  export_NotificationPlatformAdapter -.-&gt; export_NotificationMessage
+  export_NotificationPlatformAdapter -.-&gt; export_NotificationOperation
+  export_NotificationPlatformAdapter -.-&gt; export_NotificationPlatform
+  export_NotificationPlatformAdapter -.-&gt; export_NotificationRegistration
+  export_NotificationRegistration[&quot;NotificationRegistration&quot;]
+  module_src_types_notification_ts --&gt; export_NotificationRegistration
+  export_NotificationRegistration -.-&gt; export_NotificationPlatform
+  export_NotificationRegistration -.-&gt; export_NotificationRegistrationIdentity
+  export_NotificationRegistrationIdentity[&quot;NotificationRegistrationIdentity&quot;]
+  module_src_types_notification_ts --&gt; export_NotificationRegistrationIdentity
+  export_NotificationUnsupportedError[&quot;NotificationUnsupportedError&quot;]
+  module_src_types_notification_ts --&gt; export_NotificationUnsupportedError
 </div>
     <details>
       <summary>View Mermaid source</summary>
       <pre>graph LR
+  module_src_capabilities_index_ts[&quot;src/capabilities/index.ts&quot;]
+  module_src_expo_index_ts[&quot;src/expo/index.ts&quot;]
+  module_src_features_notifications_adapters_expo_createExpoNotificationClient_ts[&quot;src/features/notifications/adapters/expo/createExpoNotificationClient.ts&quot;]
+  module_src_features_notifications_adapters_web_createWebNotificationClient_ts[&quot;src/features/notifications/adapters/web/createWebNotificationClient.ts&quot;]
+  module_src_features_notifications_application_createNotificationClient_ts[&quot;src/features/notifications/application/createNotificationClient.ts&quot;]
+  module_src_features_notifications_application_createNotificationSender_ts[&quot;src/features/notifications/application/createNotificationSender.ts&quot;]
+  module_src_features_notifications_capabilities_notificationCapabilities_ts[&quot;src/features/notifications/capabilities/notificationCapabilities.ts&quot;]
+  module_src_features_notifications_ports_notificationPlatform_ts[&quot;src/features/notifications/ports/notificationPlatform.ts&quot;]
+  module_src_features_notifications_registrationLifecycle_test_ts[&quot;src/features/notifications/registrationLifecycle.test.ts&quot;]
   module_src_index_test_ts[&quot;src/index.test.ts&quot;]
   module_src_index_ts[&quot;src/index.ts&quot;]
+  module_src_server_index_ts[&quot;src/server/index.ts&quot;]
+  module_src_types_notification_ts[&quot;src/types/notification.ts&quot;]
+  module_src_web_index_ts[&quot;src/web/index.ts&quot;]
+  export_createNotificationClient[&quot;createNotificationClient&quot;]
+  module_src_features_notifications_application_createNotificationClient_ts --&gt; export_createNotificationClient
+  export_createNotificationClient -.-&gt; export_CreateNotificationClientOptions
+  export_createNotificationClient -.-&gt; export_NotificationClient
+  export_CreateNotificationClientOptions[&quot;CreateNotificationClientOptions&quot;]
+  module_src_features_notifications_application_createNotificationClient_ts --&gt; export_CreateNotificationClientOptions
+  export_CreateNotificationClientOptions -.-&gt; export_NotificationPlatformAdapter
+  export_NotificationClient[&quot;NotificationClient&quot;]
+  module_src_features_notifications_application_createNotificationClient_ts --&gt; export_NotificationClient
+  export_NotificationClient -.-&gt; export_NotificationEvent
+  export_NotificationClient -.-&gt; export_NotificationMessage
+  export_NotificationClient -.-&gt; export_NotificationOperation
+  export_NotificationClient -.-&gt; export_NotificationRegistration
+  export_NotificationEvent[&quot;NotificationEvent&quot;]
+  module_src_types_notification_ts --&gt; export_NotificationEvent
+  export_NotificationEvent -.-&gt; export_NotificationEventKind
+  export_NotificationEvent -.-&gt; export_NotificationMessage
+  export_NotificationEvent -.-&gt; export_NotificationPlatform
+  export_NotificationEventKind[&quot;NotificationEventKind&quot;]
+  module_src_types_notification_ts --&gt; export_NotificationEventKind
+  export_NotificationMessage[&quot;NotificationMessage&quot;]
+  module_src_types_notification_ts --&gt; export_NotificationMessage
+  export_NotificationOperation[&quot;NotificationOperation&quot;]
+  module_src_types_notification_ts --&gt; export_NotificationOperation
+  export_NotificationPlatform[&quot;NotificationPlatform&quot;]
+  module_src_types_notification_ts --&gt; export_NotificationPlatform
+  export_NotificationPlatformAdapter[&quot;NotificationPlatformAdapter&quot;]
+  module_src_features_notifications_ports_notificationPlatform_ts --&gt; export_NotificationPlatformAdapter
+  export_NotificationPlatformAdapter -.-&gt; export_NotificationEvent
+  export_NotificationPlatformAdapter -.-&gt; export_NotificationMessage
+  export_NotificationPlatformAdapter -.-&gt; export_NotificationOperation
+  export_NotificationPlatformAdapter -.-&gt; export_NotificationPlatform
+  export_NotificationPlatformAdapter -.-&gt; export_NotificationRegistration
+  export_NotificationRegistration[&quot;NotificationRegistration&quot;]
+  module_src_types_notification_ts --&gt; export_NotificationRegistration
+  export_NotificationRegistration -.-&gt; export_NotificationPlatform
+  export_NotificationRegistration -.-&gt; export_NotificationRegistrationIdentity
+  export_NotificationRegistrationIdentity[&quot;NotificationRegistrationIdentity&quot;]
+  module_src_types_notification_ts --&gt; export_NotificationRegistrationIdentity
+  export_NotificationUnsupportedError[&quot;NotificationUnsupportedError&quot;]
+  module_src_types_notification_ts --&gt; export_NotificationUnsupportedError
 </pre>
     </details>
   </article>
@@ -236,7 +954,146 @@
             <p><a href="https://github.com/sponsors/ankhorage">Support @ankhorage</a></p>
           </section>
         </section>
-        
+        <section id="view-src-features-notifications-adapters-expo-createexponotificationclient-ts" class="view" data-view="src/features/notifications/adapters/expo/createExpoNotificationClient.ts" hidden>
+    <section class="panel">
+      <h2>src/features/notifications/adapters/expo/createExpoNotificationClient.ts</h2>
+      <article class="item" data-search="createExpoNotificationClient src/features/notifications/adapters/expo/createExpoNotificationClient.ts Creates an Expo Notifications adapter with no Expo import in the neutral entrypoint.">
+    <h3>createExpoNotificationClient</h3>
+    <p class="muted"><code>src/features/notifications/adapters/expo/createExpoNotificationClient.ts:70:1</code></p>
+    <p>Creates an Expo Notifications adapter with no Expo import in the neutral entrypoint.</p>
+</article><article class="item" data-search="createExpoPlatformAdapter src/features/notifications/adapters/expo/createExpoNotificationClient.ts Builds the native edge adapter around the injected Expo Notifications module.">
+    <h3>createExpoPlatformAdapter</h3>
+    <p class="muted"><code>src/features/notifications/adapters/expo/createExpoNotificationClient.ts:80:1</code></p>
+    <p>Builds the native edge adapter around the injected Expo Notifications module.</p>
+</article><article class="item" data-search="registerAsync src/features/notifications/adapters/expo/createExpoNotificationClient.ts Converts a native registration token into its actual platform/provider identity.">
+    <h3>registerAsync</h3>
+    <p class="muted"><code>src/features/notifications/adapters/expo/createExpoNotificationClient.ts:100:1</code></p>
+    <p>Converts a native registration token into its actual platform/provider identity.</p>
+</article><article class="item" data-search="registrationIdentity src/features/notifications/adapters/expo/createExpoNotificationClient.ts Maps the published Expo device token (typed by host OS) to its provider identity.">
+    <h3>registrationIdentity</h3>
+    <p class="muted"><code>src/features/notifications/adapters/expo/createExpoNotificationClient.ts:112:1</code></p>
+    <p>Maps the published Expo device token (typed by host OS) to its provider identity.</p>
+</article><article class="item" data-search="subscribeRegistrationRefresh src/features/notifications/adapters/expo/createExpoNotificationClient.ts Surfaces provider token rotation as normalized registrations; failures go to the error sink.">
+    <h3>subscribeRegistrationRefresh</h3>
+    <p class="muted"><code>src/features/notifications/adapters/expo/createExpoNotificationClient.ts:129:1</code></p>
+    <p>Surfaces provider token rotation as normalized registrations; failures go to the error sink.</p>
+</article><article class="item" data-search="getInitialEventAsync src/features/notifications/adapters/expo/createExpoNotificationClient.ts Reads a cold-start response as a normalized opening event.">
+    <h3>getInitialEventAsync</h3>
+    <p class="muted"><code>src/features/notifications/adapters/expo/createExpoNotificationClient.ts:148:1</code></p>
+    <p>Reads a cold-start response as a normalized opening event.</p>
+</article><article class="item" data-search="subscribe src/features/notifications/adapters/expo/createExpoNotificationClient.ts Registers reception and response observers and converts them to stable event payloads.">
+    <h3>subscribe</h3>
+    <p class="muted"><code>src/features/notifications/adapters/expo/createExpoNotificationClient.ts:156:1</code></p>
+    <p>Registers reception and response observers and converts them to stable event payloads.</p>
+</article><article class="item" data-search="scheduleAsync src/features/notifications/adapters/expo/createExpoNotificationClient.ts Schedules through the native platform; callers can inspect adapter support before invoking it.">
+    <h3>scheduleAsync</h3>
+    <p class="muted"><code>src/features/notifications/adapters/expo/createExpoNotificationClient.ts:174:1</code></p>
+    <p>Schedules through the native platform; callers can inspect adapter support before invoking it.</p>
+</article><article class="item" data-search="eventFromNotification src/features/notifications/adapters/expo/createExpoNotificationClient.ts Normalizes a received Expo notification without exposing Expo event objects.">
+    <h3>eventFromNotification</h3>
+    <p class="muted"><code>src/features/notifications/adapters/expo/createExpoNotificationClient.ts:190:1</code></p>
+    <p>Normalizes a received Expo notification without exposing Expo event objects.</p>
+</article><article class="item" data-search="eventFromResponse src/features/notifications/adapters/expo/createExpoNotificationClient.ts Normalizes an opened notification or action response.">
+    <h3>eventFromResponse</h3>
+    <p class="muted"><code>src/features/notifications/adapters/expo/createExpoNotificationClient.ts:203:1</code></p>
+    <p>Normalizes an opened notification or action response.</p>
+</article><article class="item" data-search="messageFromContent src/features/notifications/adapters/expo/createExpoNotificationClient.ts Converts the supported serializable Expo notification content shape.">
+    <h3>messageFromContent</h3>
+    <p class="muted"><code>src/features/notifications/adapters/expo/createExpoNotificationClient.ts:219:1</code></p>
+    <p>Converts the supported serializable Expo notification content shape.</p>
+</article>
+    </section>
+  </section><section id="view-src-features-notifications-adapters-web-createwebnotificationclient-ts" class="view" data-view="src/features/notifications/adapters/web/createWebNotificationClient.ts" hidden>
+    <section class="panel">
+      <h2>src/features/notifications/adapters/web/createWebNotificationClient.ts</h2>
+      <article class="item" data-search="createWebNotificationClient src/features/notifications/adapters/web/createWebNotificationClient.ts Creates a browser client without replacing or owning the application&#39;s service worker.">
+    <h3>createWebNotificationClient</h3>
+    <p class="muted"><code>src/features/notifications/adapters/web/createWebNotificationClient.ts:56:1</code></p>
+    <p>Creates a browser client without replacing or owning the application&#39;s service worker.</p>
+</article><article class="item" data-search="createWebPlatformAdapter src/features/notifications/adapters/web/createWebNotificationClient.ts Builds the Web Push and browser-notification edge adapter.">
+    <h3>createWebPlatformAdapter</h3>
+    <p class="muted"><code>src/features/notifications/adapters/web/createWebNotificationClient.ts:66:1</code></p>
+    <p>Builds the Web Push and browser-notification edge adapter.</p>
+</article><article class="item" data-search="registerAsync src/features/notifications/adapters/web/createWebNotificationClient.ts Registers the browser&#39;s actual Web Push subscription without treating it as a native token.">
+    <h3>registerAsync</h3>
+    <p class="muted"><code>src/features/notifications/adapters/web/createWebNotificationClient.ts:87:1</code></p>
+    <p>Registers the browser&#39;s actual Web Push subscription without treating it as a native token.</p>
+</article><article class="item" data-search="subscribeRegistrationRefresh src/features/notifications/adapters/web/createWebNotificationClient.ts Re-subscribes when the host reports a rotated subscription and emits the new identity.">
+    <h3>subscribeRegistrationRefresh</h3>
+    <p class="muted"><code>src/features/notifications/adapters/web/createWebNotificationClient.ts:112:1</code></p>
+    <p>Re-subscribes when the host reports a rotated subscription and emits the new identity.</p>
+</article><article class="item" data-search="unregisterAsync src/features/notifications/adapters/web/createWebNotificationClient.ts Unsubscribes the existing Web Push subscription; no subscription means nothing to remove.">
+    <h3>unregisterAsync</h3>
+    <p class="muted"><code>src/features/notifications/adapters/web/createWebNotificationClient.ts:129:1</code></p>
+    <p>Unsubscribes the existing Web Push subscription; no subscription means nothing to remove.</p>
+</article>
+    </section>
+  </section><section id="view-src-features-notifications-application-createnotificationclient-ts" class="view" data-view="src/features/notifications/application/createNotificationClient.ts" hidden>
+    <section class="panel">
+      <h2>src/features/notifications/application/createNotificationClient.ts</h2>
+      <article class="item" data-search="createNotificationClient src/features/notifications/application/createNotificationClient.ts Creates a notification client that delegates permission state to the canonical&#10;permissions owner and platform work to an isolated adapter.">
+    <h3>createNotificationClient</h3>
+    <p class="muted"><code>src/features/notifications/application/createNotificationClient.ts:41:1</code></p>
+    <p>Creates a notification client that delegates permission state to the canonical
+permissions owner and platform work to an isolated adapter.</p>
+</article><article class="item" data-search="registerAsync src/features/notifications/application/createNotificationClient.ts Registers only after notification permission has been granted.">
+    <h3>registerAsync</h3>
+    <p class="muted"><code>src/features/notifications/application/createNotificationClient.ts:62:1</code></p>
+    <p>Registers only after notification permission has been granted.</p>
+</article><article class="item" data-search="subscribeRegistrationRefresh src/features/notifications/application/createNotificationClient.ts Observes provider token or subscription rotation, or reports that the host cannot deliver it.">
+    <h3>subscribeRegistrationRefresh</h3>
+    <p class="muted"><code>src/features/notifications/application/createNotificationClient.ts:75:1</code></p>
+    <p>Observes provider token or subscription rotation, or reports that the host cannot deliver it.</p>
+</article><article class="item" data-search="openSettingsAsync src/features/notifications/application/createNotificationClient.ts Opens operating-system settings when the permission adapter supports it.">
+    <h3>openSettingsAsync</h3>
+    <p class="muted"><code>src/features/notifications/application/createNotificationClient.ts:88:1</code></p>
+    <p>Opens operating-system settings when the permission adapter supports it.</p>
+</article>
+    </section>
+  </section><section id="view-src-features-notifications-application-createnotificationsender-ts" class="view" data-view="src/features/notifications/application/createNotificationSender.ts" hidden>
+    <section class="panel">
+      <h2>src/features/notifications/application/createNotificationSender.ts</h2>
+      <article class="item" data-search="createNotificationSender src/features/notifications/application/createNotificationSender.ts Creates a sender without selecting or configuring a push provider.">
+    <h3>createNotificationSender</h3>
+    <p class="muted"><code>src/features/notifications/application/createNotificationSender.ts:25:1</code></p>
+    <p>Creates a sender without selecting or configuring a push provider.</p>
+</article>
+    </section>
+  </section><section id="view-src-features-notifications-registrationlifecycle-test-ts" class="view" data-view="src/features/notifications/registrationLifecycle.test.ts" hidden>
+    <section class="panel">
+      <h2>src/features/notifications/registrationLifecycle.test.ts</h2>
+      <article class="item" data-search="createExpoNotifications src/features/notifications/registrationLifecycle.test.ts ">
+    <h3>createExpoNotifications</h3>
+    <p class="muted"><code>src/features/notifications/registrationLifecycle.test.ts:41:1</code></p>
+    <p class="empty">No description available.</p>
+</article><article class="item" data-search="createSubscription src/features/notifications/registrationLifecycle.test.ts ">
+    <h3>createSubscription</h3>
+    <p class="muted"><code>src/features/notifications/registrationLifecycle.test.ts:80:1</code></p>
+    <p class="empty">No description available.</p>
+</article><article class="item" data-search="createPushManager src/features/notifications/registrationLifecycle.test.ts ">
+    <h3>createPushManager</h3>
+    <p class="muted"><code>src/features/notifications/registrationLifecycle.test.ts:88:1</code></p>
+    <p class="empty">No description available.</p>
+</article><article class="item" data-search="create src/features/notifications/registrationLifecycle.test.ts ">
+    <h3>create</h3>
+    <p class="muted"><code>src/features/notifications/registrationLifecycle.test.ts:187:9</code></p>
+    <p class="empty">No description available.</p>
+</article>
+    </section>
+  </section><section id="view-src-index-test-ts" class="view" data-view="src/index.test.ts" hidden>
+    <section class="panel">
+      <h2>src/index.test.ts</h2>
+      <article class="item" data-search="createExpoNotifications src/index.test.ts ">
+    <h3>createExpoNotifications</h3>
+    <p class="muted"><code>src/index.test.ts:141:1</code></p>
+    <p class="empty">No description available.</p>
+</article><article class="item" data-search="createPushManager src/index.test.ts ">
+    <h3>createPushManager</h3>
+    <p class="muted"><code>src/index.test.ts:177:1</code></p>
+    <p class="empty">No description available.</p>
+</article>
+    </section>
+  </section>
       </main>
     </div>
     <script>

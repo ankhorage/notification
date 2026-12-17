@@ -2,7 +2,48 @@ graph TD
   package__ankhorage_notification["Ankhorage Notification"]
   entrypoint_src_index_ts["src/index.ts"]
   package__ankhorage_notification --> entrypoint_src_index_ts
+  module_src_capabilities_index_ts["src/capabilities/index.ts"]
+  package__ankhorage_notification -.-> module_src_capabilities_index_ts
+  module_src_capabilities_index_ts --> module_src_features_notifications_capabilities_notificationCapabilities_ts
+  module_src_expo_index_ts["src/expo/index.ts"]
+  package__ankhorage_notification -.-> module_src_expo_index_ts
+  module_src_features_notifications_adapters_expo_createExpoNotificationClient_ts["src/features/notifications/adapters/expo/createExpoNotificationClient.ts"]
+  package__ankhorage_notification -.-> module_src_features_notifications_adapters_expo_createExpoNotificationClient_ts
+  module_src_features_notifications_adapters_expo_createExpoNotificationClient_ts --> module_src_features_notifications_application_createNotificationClient_ts
+  module_src_features_notifications_adapters_expo_createExpoNotificationClient_ts --> module_src_features_notifications_ports_notificationPlatform_ts
+  module_src_features_notifications_adapters_expo_createExpoNotificationClient_ts --> module_src_types_notification_ts
+  module_src_features_notifications_adapters_web_createWebNotificationClient_ts["src/features/notifications/adapters/web/createWebNotificationClient.ts"]
+  package__ankhorage_notification -.-> module_src_features_notifications_adapters_web_createWebNotificationClient_ts
+  module_src_features_notifications_adapters_web_createWebNotificationClient_ts --> module_src_features_notifications_application_createNotificationClient_ts
+  module_src_features_notifications_adapters_web_createWebNotificationClient_ts --> module_src_features_notifications_ports_notificationPlatform_ts
+  module_src_features_notifications_adapters_web_createWebNotificationClient_ts --> module_src_types_notification_ts
+  module_src_features_notifications_application_createNotificationClient_ts["src/features/notifications/application/createNotificationClient.ts"]
+  package__ankhorage_notification -.-> module_src_features_notifications_application_createNotificationClient_ts
+  module_src_features_notifications_application_createNotificationClient_ts --> module_src_features_notifications_ports_notificationPlatform_ts
+  module_src_features_notifications_application_createNotificationClient_ts --> module_src_types_notification_ts
+  module_src_features_notifications_application_createNotificationSender_ts["src/features/notifications/application/createNotificationSender.ts"]
+  package__ankhorage_notification -.-> module_src_features_notifications_application_createNotificationSender_ts
+  module_src_features_notifications_application_createNotificationSender_ts --> module_src_types_notification_ts
+  module_src_features_notifications_capabilities_notificationCapabilities_ts["src/features/notifications/capabilities/notificationCapabilities.ts"]
+  package__ankhorage_notification -.-> module_src_features_notifications_capabilities_notificationCapabilities_ts
+  module_src_features_notifications_ports_notificationPlatform_ts["src/features/notifications/ports/notificationPlatform.ts"]
+  package__ankhorage_notification -.-> module_src_features_notifications_ports_notificationPlatform_ts
+  module_src_features_notifications_ports_notificationPlatform_ts --> module_src_types_notification_ts
+  module_src_features_notifications_registrationLifecycle_test_ts["src/features/notifications/registrationLifecycle.test.ts"]
+  package__ankhorage_notification -.-> module_src_features_notifications_registrationLifecycle_test_ts
+  module_src_features_notifications_registrationLifecycle_test_ts --> module_src_expo_index_ts
+  module_src_features_notifications_registrationLifecycle_test_ts --> module_src_web_index_ts
   module_src_index_test_ts["src/index.test.ts"]
   package__ankhorage_notification -.-> module_src_index_test_ts
+  module_src_index_test_ts --> module_src_capabilities_index_ts
+  module_src_index_test_ts --> module_src_expo_index_ts
   module_src_index_test_ts --> module_src_index_ts
+  module_src_index_test_ts --> module_src_server_index_ts
+  module_src_index_test_ts --> module_src_web_index_ts
   module_src_index_ts["src/index.ts"]
+  module_src_server_index_ts["src/server/index.ts"]
+  package__ankhorage_notification -.-> module_src_server_index_ts
+  module_src_types_notification_ts["src/types/notification.ts"]
+  package__ankhorage_notification -.-> module_src_types_notification_ts
+  module_src_web_index_ts["src/web/index.ts"]
+  package__ankhorage_notification -.-> module_src_web_index_ts

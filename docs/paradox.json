@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v0.1.0",
+      "value": "v0.2.0",
       "color": "cb3837"
     },
     {
@@ -77,10 +77,114 @@
   ],
   "modules": [
     {
+      "path": "src/capabilities/index.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/notifications/capabilities/notificationCapabilities.ts"
+      ],
+      "exports": [
+        "CAPABILITIES"
+      ]
+    },
+    {
+      "path": "src/expo/index.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "createExpoNotificationClient",
+        "ExpoNotificationClientOptions"
+      ]
+    },
+    {
+      "path": "src/features/notifications/adapters/expo/createExpoNotificationClient.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/notifications/application/createNotificationClient.ts",
+        "src/features/notifications/ports/notificationPlatform.ts",
+        "src/types/notification.ts"
+      ],
+      "exports": [
+        "createExpoNotificationClient",
+        "ExpoNotificationClientOptions"
+      ]
+    },
+    {
+      "path": "src/features/notifications/adapters/web/createWebNotificationClient.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/notifications/application/createNotificationClient.ts",
+        "src/features/notifications/ports/notificationPlatform.ts",
+        "src/types/notification.ts"
+      ],
+      "exports": [
+        "createWebNotificationClient",
+        "WebNotificationClientOptions",
+        "WebNotificationEventSource"
+      ]
+    },
+    {
+      "path": "src/features/notifications/application/createNotificationClient.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/notifications/ports/notificationPlatform.ts",
+        "src/types/notification.ts"
+      ],
+      "exports": [
+        "createNotificationClient",
+        "CreateNotificationClientOptions",
+        "NotificationClient"
+      ]
+    },
+    {
+      "path": "src/features/notifications/application/createNotificationSender.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/notification.ts"
+      ],
+      "exports": [
+        "createNotificationSender",
+        "NotificationSender",
+        "NotificationTransport",
+        "NotificationTransportRequest",
+        "NotificationTransportResult"
+      ]
+    },
+    {
+      "path": "src/features/notifications/capabilities/notificationCapabilities.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "notificationCapabilities"
+      ]
+    },
+    {
+      "path": "src/features/notifications/ports/notificationPlatform.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/notification.ts"
+      ],
+      "exports": [
+        "NotificationPlatformAdapter"
+      ]
+    },
+    {
+      "path": "src/features/notifications/registrationLifecycle.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/expo/index.ts",
+        "src/web/index.ts"
+      ],
+      "exports": []
+    },
+    {
       "path": "src/index.test.ts",
       "isEntrypoint": false,
       "dependencies": [
-        "src/index.ts"
+        "src/capabilities/index.ts",
+        "src/expo/index.ts",
+        "src/index.ts",
+        "src/server/index.ts",
+        "src/web/index.ts"
       ],
       "exports": []
     },
@@ -88,19 +192,1037 @@
       "path": "src/index.ts",
       "isEntrypoint": true,
       "dependencies": [],
-      "exports": []
+      "exports": [
+        "createNotificationClient",
+        "CreateNotificationClientOptions",
+        "NotificationClient",
+        "NotificationEvent",
+        "NotificationEventKind",
+        "NotificationMessage",
+        "NotificationOperation",
+        "NotificationPlatform",
+        "NotificationPlatformAdapter",
+        "NotificationRegistration",
+        "NotificationRegistrationIdentity",
+        "NotificationUnsupportedError"
+      ]
+    },
+    {
+      "path": "src/server/index.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "createNotificationSender",
+        "NotificationSender",
+        "NotificationTransport",
+        "NotificationTransportRequest",
+        "NotificationTransportResult"
+      ]
+    },
+    {
+      "path": "src/types/notification.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "NotificationEvent",
+        "NotificationEventKind",
+        "NotificationMessage",
+        "NotificationOperation",
+        "NotificationPlatform",
+        "NotificationRegistration",
+        "NotificationRegistrationIdentity",
+        "NotificationUnsupportedError"
+      ]
+    },
+    {
+      "path": "src/web/index.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "createWebNotificationClient",
+        "WebNotificationClientOptions",
+        "WebNotificationEventSource"
+      ]
     }
   ],
-  "exports": [],
+  "exports": [
+    {
+      "name": "createNotificationClient",
+      "title": null,
+      "description": "Creates a notification client that delegates permission state to the canonical\npermissions owner and platform work to an isolated adapter.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "function",
+      "modulePath": "src/features/notifications/application/createNotificationClient.ts",
+      "sourceLocation": {
+        "filePath": "src/features/notifications/application/createNotificationClient.ts",
+        "line": 41,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "CreateNotificationClientOptions",
+        "NotificationClient"
+      ],
+      "signatures": [
+        {
+          "label": "(options: CreateNotificationClientOptions) => NotificationClient",
+          "parameters": [
+            {
+              "name": "options",
+              "type": "CreateNotificationClientOptions",
+              "required": true,
+              "description": null
+            }
+          ],
+          "returnType": "NotificationClient",
+          "returnDescription": null
+        }
+      ],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "CreateNotificationClientOptions",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/features/notifications/application/createNotificationClient.ts",
+      "sourceLocation": {
+        "filePath": "src/features/notifications/application/createNotificationClient.ts",
+        "line": 32,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "NotificationPlatformAdapter"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "permissionClient",
+          "kind": "property",
+          "type": "PermissionClient",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "platform",
+          "kind": "property",
+          "type": "NotificationPlatformAdapter",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "NotificationClient",
+      "title": null,
+      "description": "The permission-aware client API available to application code.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/features/notifications/application/createNotificationClient.ts",
+      "sourceLocation": {
+        "filePath": "src/features/notifications/application/createNotificationClient.ts",
+        "line": 14,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "NotificationEvent",
+        "NotificationMessage",
+        "NotificationOperation",
+        "NotificationRegistration"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "cancelAsync",
+          "kind": "method",
+          "type": "(id: string) => Promise<void>",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "dismissAsync",
+          "kind": "method",
+          "type": "(id: string) => Promise<void>",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "getInitialEventAsync",
+          "kind": "method",
+          "type": "() => Promise<NotificationEvent | undefined>",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "getPermissionAsync",
+          "kind": "method",
+          "type": "() => Promise<PermissionState>",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "openSettingsAsync",
+          "kind": "method",
+          "type": "() => Promise<void>",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "registerAsync",
+          "kind": "method",
+          "type": "() => Promise<NotificationRegistration>",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "requestPermissionAsync",
+          "kind": "method",
+          "type": "() => Promise<PermissionState>",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "scheduleAsync",
+          "kind": "method",
+          "type": "(message: NotificationMessage, delayMs: number) => Promise<string>",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "subscribe",
+          "kind": "method",
+          "type": "(listener: (event: NotificationEvent) => void) => () => void",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "subscribeRegistrationRefresh",
+          "kind": "method",
+          "type": "(listener: (registration: NotificationRegistration) => void, onError: (error: unknown) => void) => () => void",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "supports",
+          "kind": "method",
+          "type": "(operation: NotificationOperation) => boolean",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "unregisterAsync",
+          "kind": "method",
+          "type": "() => Promise<void>",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "NotificationEvent",
+      "title": null,
+      "description": "A normalized, serializable notification lifecycle event.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/notification.ts",
+      "sourceLocation": {
+        "filePath": "src/types/notification.ts",
+        "line": 32,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "NotificationEventKind",
+        "NotificationMessage",
+        "NotificationPlatform"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "actionId",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "kind",
+          "kind": "property",
+          "type": "NotificationEventKind",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "message",
+          "kind": "property",
+          "type": "NotificationMessage",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "platform",
+          "kind": "property",
+          "type": "NotificationPlatform",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "NotificationEventKind",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/types/notification.ts",
+      "sourceLocation": {
+        "filePath": "src/types/notification.ts",
+        "line": 29,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "NotificationMessage",
+      "title": null,
+      "description": "Serializable content for local display and server-authorized delivery.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/notification.ts",
+      "sourceLocation": {
+        "filePath": "src/types/notification.ts",
+        "line": 22,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "body",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "data",
+          "kind": "property",
+          "type": "SerializableValue | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "id",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "title",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "NotificationOperation",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/types/notification.ts",
+      "sourceLocation": {
+        "filePath": "src/types/notification.ts",
+        "line": 39,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "NotificationPlatform",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/types/notification.ts",
+      "sourceLocation": {
+        "filePath": "src/types/notification.ts",
+        "line": 3,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "NotificationPlatformAdapter",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/features/notifications/ports/notificationPlatform.ts",
+      "sourceLocation": {
+        "filePath": "src/features/notifications/ports/notificationPlatform.ts",
+        "line": 9,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "NotificationEvent",
+        "NotificationMessage",
+        "NotificationOperation",
+        "NotificationPlatform",
+        "NotificationRegistration"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "cancelAsync",
+          "kind": "method",
+          "type": "(id: string) => Promise<void>",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "dismissAsync",
+          "kind": "method",
+          "type": "(id: string) => Promise<void>",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "getInitialEventAsync",
+          "kind": "method",
+          "type": "() => Promise<NotificationEvent | undefined>",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "platform",
+          "kind": "property",
+          "type": "NotificationPlatform",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "registerAsync",
+          "kind": "method",
+          "type": "() => Promise<NotificationRegistration>",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "scheduleAsync",
+          "kind": "method",
+          "type": "(message: NotificationMessage, delayMs: number) => Promise<string>",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "subscribe",
+          "kind": "method",
+          "type": "(listener: (event: NotificationEvent) => void) => () => void",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "subscribeRegistrationRefresh",
+          "kind": "method",
+          "type": "(listener: (registration: NotificationRegistration) => void, onError: (error: unknown) => void) => () => void",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "supports",
+          "kind": "method",
+          "type": "(operation: NotificationOperation) => boolean",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "unregisterAsync",
+          "kind": "method",
+          "type": "() => Promise<void>",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "NotificationRegistration",
+      "title": null,
+      "description": "A provider-specific identity registered for one client platform.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/notification.ts",
+      "sourceLocation": {
+        "filePath": "src/types/notification.ts",
+        "line": 16,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "NotificationPlatform",
+        "NotificationRegistrationIdentity"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "identity",
+          "kind": "property",
+          "type": "NotificationRegistrationIdentity",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "platform",
+          "kind": "property",
+          "type": "NotificationPlatform",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "NotificationRegistrationIdentity",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/types/notification.ts",
+      "sourceLocation": {
+        "filePath": "src/types/notification.ts",
+        "line": 5,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "NotificationUnsupportedError",
+      "title": null,
+      "description": "Explicitly reports an operation that a selected platform cannot perform.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/notification.ts",
+      "sourceLocation": {
+        "filePath": "src/types/notification.ts",
+        "line": 42,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    }
+  ],
   "components": [],
-  "sourceFunctions": [],
-  "sequenceScenarios": [],
+  "sourceFunctions": [
+    {
+      "name": "createExpoNotificationClient",
+      "description": "Creates an Expo Notifications adapter with no Expo import in the neutral entrypoint.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/notifications/adapters/expo/createExpoNotificationClient.ts",
+        "line": 70,
+        "column": 1
+      }
+    },
+    {
+      "name": "createExpoPlatformAdapter",
+      "description": "Builds the native edge adapter around the injected Expo Notifications module.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/notifications/adapters/expo/createExpoNotificationClient.ts",
+        "line": 80,
+        "column": 1
+      }
+    },
+    {
+      "name": "registerAsync",
+      "description": "Converts a native registration token into its actual platform/provider identity.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/notifications/adapters/expo/createExpoNotificationClient.ts",
+        "line": 100,
+        "column": 1
+      }
+    },
+    {
+      "name": "registrationIdentity",
+      "description": "Maps the published Expo device token (typed by host OS) to its provider identity.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/notifications/adapters/expo/createExpoNotificationClient.ts",
+        "line": 112,
+        "column": 1
+      }
+    },
+    {
+      "name": "subscribeRegistrationRefresh",
+      "description": "Surfaces provider token rotation as normalized registrations; failures go to the error sink.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/notifications/adapters/expo/createExpoNotificationClient.ts",
+        "line": 129,
+        "column": 1
+      }
+    },
+    {
+      "name": "getInitialEventAsync",
+      "description": "Reads a cold-start response as a normalized opening event.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/notifications/adapters/expo/createExpoNotificationClient.ts",
+        "line": 148,
+        "column": 1
+      }
+    },
+    {
+      "name": "subscribe",
+      "description": "Registers reception and response observers and converts them to stable event payloads.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/notifications/adapters/expo/createExpoNotificationClient.ts",
+        "line": 156,
+        "column": 1
+      }
+    },
+    {
+      "name": "scheduleAsync",
+      "description": "Schedules through the native platform; callers can inspect adapter support before invoking it.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/notifications/adapters/expo/createExpoNotificationClient.ts",
+        "line": 174,
+        "column": 1
+      }
+    },
+    {
+      "name": "eventFromNotification",
+      "description": "Normalizes a received Expo notification without exposing Expo event objects.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/notifications/adapters/expo/createExpoNotificationClient.ts",
+        "line": 190,
+        "column": 1
+      }
+    },
+    {
+      "name": "eventFromResponse",
+      "description": "Normalizes an opened notification or action response.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/notifications/adapters/expo/createExpoNotificationClient.ts",
+        "line": 203,
+        "column": 1
+      }
+    },
+    {
+      "name": "messageFromContent",
+      "description": "Converts the supported serializable Expo notification content shape.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/notifications/adapters/expo/createExpoNotificationClient.ts",
+        "line": 219,
+        "column": 1
+      }
+    },
+    {
+      "name": "createWebNotificationClient",
+      "description": "Creates a browser client without replacing or owning the application's service worker.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/notifications/adapters/web/createWebNotificationClient.ts",
+        "line": 56,
+        "column": 1
+      }
+    },
+    {
+      "name": "createWebPlatformAdapter",
+      "description": "Builds the Web Push and browser-notification edge adapter.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/notifications/adapters/web/createWebNotificationClient.ts",
+        "line": 66,
+        "column": 1
+      }
+    },
+    {
+      "name": "registerAsync",
+      "description": "Registers the browser's actual Web Push subscription without treating it as a native token.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/notifications/adapters/web/createWebNotificationClient.ts",
+        "line": 87,
+        "column": 1
+      }
+    },
+    {
+      "name": "subscribeRegistrationRefresh",
+      "description": "Re-subscribes when the host reports a rotated subscription and emits the new identity.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/notifications/adapters/web/createWebNotificationClient.ts",
+        "line": 112,
+        "column": 1
+      }
+    },
+    {
+      "name": "unregisterAsync",
+      "description": "Unsubscribes the existing Web Push subscription; no subscription means nothing to remove.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/notifications/adapters/web/createWebNotificationClient.ts",
+        "line": 129,
+        "column": 1
+      }
+    },
+    {
+      "name": "createNotificationClient",
+      "description": "Creates a notification client that delegates permission state to the canonical\npermissions owner and platform work to an isolated adapter.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/notifications/application/createNotificationClient.ts",
+        "line": 41,
+        "column": 1
+      }
+    },
+    {
+      "name": "registerAsync",
+      "description": "Registers only after notification permission has been granted.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/notifications/application/createNotificationClient.ts",
+        "line": 62,
+        "column": 1
+      }
+    },
+    {
+      "name": "subscribeRegistrationRefresh",
+      "description": "Observes provider token or subscription rotation, or reports that the host cannot deliver it.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/notifications/application/createNotificationClient.ts",
+        "line": 75,
+        "column": 1
+      }
+    },
+    {
+      "name": "openSettingsAsync",
+      "description": "Opens operating-system settings when the permission adapter supports it.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/notifications/application/createNotificationClient.ts",
+        "line": 88,
+        "column": 1
+      }
+    },
+    {
+      "name": "createNotificationSender",
+      "description": "Creates a sender without selecting or configuring a push provider.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/notifications/application/createNotificationSender.ts",
+        "line": 25,
+        "column": 1
+      }
+    },
+    {
+      "name": "createExpoNotifications",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/notifications/registrationLifecycle.test.ts",
+        "line": 41,
+        "column": 1
+      }
+    },
+    {
+      "name": "createSubscription",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/notifications/registrationLifecycle.test.ts",
+        "line": 80,
+        "column": 1
+      }
+    },
+    {
+      "name": "createPushManager",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/notifications/registrationLifecycle.test.ts",
+        "line": 88,
+        "column": 1
+      }
+    },
+    {
+      "name": "create",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/notifications/registrationLifecycle.test.ts",
+        "line": 187,
+        "column": 9
+      }
+    },
+    {
+      "name": "createExpoNotifications",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/index.test.ts",
+        "line": 141,
+        "column": 1
+      }
+    },
+    {
+      "name": "createPushManager",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/index.test.ts",
+        "line": 177,
+        "column": 1
+      }
+    }
+  ],
+  "sequenceScenarios": [
+    {
+      "kind": "export",
+      "name": "createNotificationClient",
+      "sourcePath": "src/features/notifications/application/createNotificationClient.ts",
+      "symbolName": "createNotificationClient",
+      "description": "Creates a notification client that delegates permission state to the canonical\npermissions owner and platform work to an isolated adapter.",
+      "isReadme": false
+    }
+  ],
   "graphs": {
     "imports": [
       {
         "fromPath": "src/index.test.ts",
+        "toPath": "src/capabilities/index.ts",
+        "sourcePath": "src/index.test.ts"
+      },
+      {
+        "fromPath": "src/index.test.ts",
+        "toPath": "src/expo/index.ts",
+        "sourcePath": "src/index.test.ts"
+      },
+      {
+        "fromPath": "src/index.test.ts",
+        "toPath": "src/server/index.ts",
+        "sourcePath": "src/index.test.ts"
+      },
+      {
+        "fromPath": "src/index.test.ts",
+        "toPath": "src/web/index.ts",
+        "sourcePath": "src/index.test.ts"
+      },
+      {
+        "fromPath": "src/index.test.ts",
         "toPath": "src/index.ts",
         "sourcePath": "src/index.test.ts"
+      },
+      {
+        "fromPath": "src/index.ts",
+        "toPath": "src/features/notifications/application/createNotificationClient.ts",
+        "sourcePath": "src/index.ts"
+      },
+      {
+        "fromPath": "src/index.ts",
+        "toPath": "src/features/notifications/ports/notificationPlatform.ts",
+        "sourcePath": "src/index.ts"
+      },
+      {
+        "fromPath": "src/index.ts",
+        "toPath": "src/types/notification.ts",
+        "sourcePath": "src/index.ts"
+      },
+      {
+        "fromPath": "src/capabilities/index.ts",
+        "toPath": "src/features/notifications/capabilities/notificationCapabilities.ts",
+        "sourcePath": "src/capabilities/index.ts"
+      },
+      {
+        "fromPath": "src/expo/index.ts",
+        "toPath": "src/features/notifications/adapters/expo/createExpoNotificationClient.ts",
+        "sourcePath": "src/expo/index.ts"
+      },
+      {
+        "fromPath": "src/server/index.ts",
+        "toPath": "src/features/notifications/application/createNotificationSender.ts",
+        "sourcePath": "src/server/index.ts"
+      },
+      {
+        "fromPath": "src/web/index.ts",
+        "toPath": "src/features/notifications/adapters/web/createWebNotificationClient.ts",
+        "sourcePath": "src/web/index.ts"
+      },
+      {
+        "fromPath": "src/features/notifications/registrationLifecycle.test.ts",
+        "toPath": "src/expo/index.ts",
+        "sourcePath": "src/features/notifications/registrationLifecycle.test.ts"
+      },
+      {
+        "fromPath": "src/features/notifications/registrationLifecycle.test.ts",
+        "toPath": "src/web/index.ts",
+        "sourcePath": "src/features/notifications/registrationLifecycle.test.ts"
+      },
+      {
+        "fromPath": "src/features/notifications/application/createNotificationClient.ts",
+        "toPath": "src/types/notification.ts",
+        "sourcePath": "src/features/notifications/application/createNotificationClient.ts"
+      },
+      {
+        "fromPath": "src/features/notifications/application/createNotificationClient.ts",
+        "toPath": "src/features/notifications/ports/notificationPlatform.ts",
+        "sourcePath": "src/features/notifications/application/createNotificationClient.ts"
+      },
+      {
+        "fromPath": "src/features/notifications/application/createNotificationSender.ts",
+        "toPath": "src/types/notification.ts",
+        "sourcePath": "src/features/notifications/application/createNotificationSender.ts"
+      },
+      {
+        "fromPath": "src/features/notifications/ports/notificationPlatform.ts",
+        "toPath": "src/types/notification.ts",
+        "sourcePath": "src/features/notifications/ports/notificationPlatform.ts"
+      },
+      {
+        "fromPath": "src/features/notifications/adapters/expo/createExpoNotificationClient.ts",
+        "toPath": "src/types/notification.ts",
+        "sourcePath": "src/features/notifications/adapters/expo/createExpoNotificationClient.ts"
+      },
+      {
+        "fromPath": "src/features/notifications/adapters/expo/createExpoNotificationClient.ts",
+        "toPath": "src/features/notifications/application/createNotificationClient.ts",
+        "sourcePath": "src/features/notifications/adapters/expo/createExpoNotificationClient.ts"
+      },
+      {
+        "fromPath": "src/features/notifications/adapters/expo/createExpoNotificationClient.ts",
+        "toPath": "src/features/notifications/ports/notificationPlatform.ts",
+        "sourcePath": "src/features/notifications/adapters/expo/createExpoNotificationClient.ts"
+      },
+      {
+        "fromPath": "src/features/notifications/adapters/web/createWebNotificationClient.ts",
+        "toPath": "src/types/notification.ts",
+        "sourcePath": "src/features/notifications/adapters/web/createWebNotificationClient.ts"
+      },
+      {
+        "fromPath": "src/features/notifications/adapters/web/createWebNotificationClient.ts",
+        "toPath": "src/features/notifications/application/createNotificationClient.ts",
+        "sourcePath": "src/features/notifications/adapters/web/createWebNotificationClient.ts"
+      },
+      {
+        "fromPath": "src/features/notifications/adapters/web/createWebNotificationClient.ts",
+        "toPath": "src/features/notifications/ports/notificationPlatform.ts",
+        "sourcePath": "src/features/notifications/adapters/web/createWebNotificationClient.ts"
       }
     ],
     "calls": [
@@ -115,9 +1237,704 @@
         "toSymbol": "expect",
         "callExpression": "expect",
         "sourcePath": "src/index.test.ts"
+      },
+      {
+        "fromSymbol": "src/index.test.ts",
+        "toSymbol": "createNotificationClient",
+        "callExpression": "entrypoint.createNotificationClient",
+        "sourcePath": "src/index.test.ts"
+      },
+      {
+        "fromSymbol": "src/index.test.ts",
+        "toSymbol": "registerAsync",
+        "callExpression": "client.registerAsync",
+        "sourcePath": "src/index.test.ts"
+      },
+      {
+        "fromSymbol": "src/index.test.ts",
+        "toSymbol": "createNotificationSender",
+        "callExpression": "createNotificationSender",
+        "sourcePath": "src/index.test.ts"
+      },
+      {
+        "fromSymbol": "src/index.test.ts",
+        "toSymbol": "sendAsync",
+        "callExpression": "sender.sendAsync",
+        "sourcePath": "src/index.test.ts"
+      },
+      {
+        "fromSymbol": "src/index.test.ts",
+        "toSymbol": "createExpoNotificationClient",
+        "callExpression": "createExpoNotificationClient",
+        "sourcePath": "src/index.test.ts"
+      },
+      {
+        "fromSymbol": "src/index.test.ts",
+        "toSymbol": "createExpoNotifications",
+        "callExpression": "createExpoNotifications",
+        "sourcePath": "src/index.test.ts"
+      },
+      {
+        "fromSymbol": "src/index.test.ts",
+        "toSymbol": "subscribe",
+        "callExpression": "client.subscribe",
+        "sourcePath": "src/index.test.ts"
+      },
+      {
+        "fromSymbol": "src/index.test.ts",
+        "toSymbol": "createWebNotificationClient",
+        "callExpression": "createWebNotificationClient",
+        "sourcePath": "src/index.test.ts"
+      },
+      {
+        "fromSymbol": "src/index.test.ts",
+        "toSymbol": "createPushManager",
+        "callExpression": "createPushManager",
+        "sourcePath": "src/index.test.ts"
+      },
+      {
+        "fromSymbol": "src/index.test.ts",
+        "toSymbol": "scheduleAsync",
+        "callExpression": "client.scheduleAsync",
+        "sourcePath": "src/index.test.ts"
+      },
+      {
+        "fromSymbol": "addNotificationResponseReceivedListener",
+        "toSymbol": "listener",
+        "callExpression": "listener",
+        "sourcePath": "src/index.test.ts"
+      },
+      {
+        "fromSymbol": "addNotificationResponseReceivedListener",
+        "toSymbol": "listener",
+        "callExpression": "listener",
+        "sourcePath": "src/features/notifications/registrationLifecycle.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/notifications/registrationLifecycle.test.ts",
+        "toSymbol": "listener",
+        "callExpression": "listener",
+        "sourcePath": "src/features/notifications/registrationLifecycle.test.ts"
+      },
+      {
+        "fromSymbol": "subscribe",
+        "toSymbol": "createSubscription",
+        "callExpression": "createSubscription",
+        "sourcePath": "src/features/notifications/registrationLifecycle.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/notifications/registrationLifecycle.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "src/features/notifications/registrationLifecycle.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/notifications/registrationLifecycle.test.ts",
+        "toSymbol": "subscribe",
+        "callExpression": "createExpoNotificationClient({\n    notifications: createExpoNotifications({ actionIdentifier: DEFAULT_ACTION_IDENTIFIER }),\n    permissionClient,\n    platform: 'ios',\n  }).subscribe",
+        "sourcePath": "src/features/notifications/registrationLifecycle.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/notifications/registrationLifecycle.test.ts",
+        "toSymbol": "createExpoNotificationClient",
+        "callExpression": "createExpoNotificationClient",
+        "sourcePath": "src/features/notifications/registrationLifecycle.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/notifications/registrationLifecycle.test.ts",
+        "toSymbol": "createExpoNotifications",
+        "callExpression": "createExpoNotifications",
+        "sourcePath": "src/features/notifications/registrationLifecycle.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/notifications/registrationLifecycle.test.ts",
+        "toSymbol": "subscribe",
+        "callExpression": "createExpoNotificationClient({\n    notifications: createExpoNotifications({ actionIdentifier: 'default' }),\n    permissionClient,\n    platform: 'ios',\n  }).subscribe",
+        "sourcePath": "src/features/notifications/registrationLifecycle.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/notifications/registrationLifecycle.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/notifications/registrationLifecycle.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/notifications/registrationLifecycle.test.ts",
+        "toSymbol": "registerAsync",
+        "callExpression": "ios.registerAsync",
+        "sourcePath": "src/features/notifications/registrationLifecycle.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/notifications/registrationLifecycle.test.ts",
+        "toSymbol": "registerAsync",
+        "callExpression": "mismatched.registerAsync",
+        "sourcePath": "src/features/notifications/registrationLifecycle.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/notifications/registrationLifecycle.test.ts",
+        "toSymbol": "registerAsync",
+        "callExpression": "empty.registerAsync",
+        "sourcePath": "src/features/notifications/registrationLifecycle.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/notifications/registrationLifecycle.test.ts",
+        "toSymbol": "unregisterAsync",
+        "callExpression": "client.unregisterAsync",
+        "sourcePath": "src/features/notifications/registrationLifecycle.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/notifications/registrationLifecycle.test.ts",
+        "toSymbol": "unregisterAsync",
+        "callExpression": "failing.unregisterAsync",
+        "sourcePath": "src/features/notifications/registrationLifecycle.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/notifications/registrationLifecycle.test.ts",
+        "toSymbol": "subscribeRegistrationRefresh",
+        "callExpression": "client.subscribeRegistrationRefresh",
+        "sourcePath": "src/features/notifications/registrationLifecycle.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/notifications/registrationLifecycle.test.ts",
+        "toSymbol": "emitToken",
+        "callExpression": "notifications.emitToken",
+        "sourcePath": "src/features/notifications/registrationLifecycle.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/notifications/registrationLifecycle.test.ts",
+        "toSymbol": "stop",
+        "callExpression": "stop",
+        "sourcePath": "src/features/notifications/registrationLifecycle.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/notifications/registrationLifecycle.test.ts",
+        "toSymbol": "supports",
+        "callExpression": "client.supports",
+        "sourcePath": "src/features/notifications/registrationLifecycle.test.ts"
+      },
+      {
+        "fromSymbol": "create",
+        "toSymbol": "createWebNotificationClient",
+        "callExpression": "createWebNotificationClient",
+        "sourcePath": "src/features/notifications/registrationLifecycle.test.ts"
+      },
+      {
+        "fromSymbol": "create",
+        "toSymbol": "createPushManager",
+        "callExpression": "createPushManager",
+        "sourcePath": "src/features/notifications/registrationLifecycle.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/notifications/registrationLifecycle.test.ts",
+        "toSymbol": "unregisterAsync",
+        "callExpression": "create(createSubscription(() => Promise.resolve(false))).unregisterAsync",
+        "sourcePath": "src/features/notifications/registrationLifecycle.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/notifications/registrationLifecycle.test.ts",
+        "toSymbol": "create",
+        "callExpression": "create",
+        "sourcePath": "src/features/notifications/registrationLifecycle.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/notifications/registrationLifecycle.test.ts",
+        "toSymbol": "createSubscription",
+        "callExpression": "createSubscription",
+        "sourcePath": "src/features/notifications/registrationLifecycle.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/notifications/registrationLifecycle.test.ts",
+        "toSymbol": "unregisterAsync",
+        "callExpression": "create(createSubscription()).unregisterAsync",
+        "sourcePath": "src/features/notifications/registrationLifecycle.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/notifications/registrationLifecycle.test.ts",
+        "toSymbol": "unregisterAsync",
+        "callExpression": "create(null).unregisterAsync",
+        "sourcePath": "src/features/notifications/registrationLifecycle.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/notifications/registrationLifecycle.test.ts",
+        "toSymbol": "createWebNotificationClient",
+        "callExpression": "createWebNotificationClient",
+        "sourcePath": "src/features/notifications/registrationLifecycle.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/notifications/registrationLifecycle.test.ts",
+        "toSymbol": "createPushManager",
+        "callExpression": "createPushManager",
+        "sourcePath": "src/features/notifications/registrationLifecycle.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/notifications/registrationLifecycle.test.ts",
+        "toSymbol": "subscribeRegistrationRefresh",
+        "callExpression": "bridged.subscribeRegistrationRefresh",
+        "sourcePath": "src/features/notifications/registrationLifecycle.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/notifications/registrationLifecycle.test.ts",
+        "toSymbol": "__type",
+        "callExpression": "changes[0]",
+        "sourcePath": "src/features/notifications/registrationLifecycle.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/notifications/registrationLifecycle.test.ts",
+        "toSymbol": "supports",
+        "callExpression": "bridged.supports",
+        "sourcePath": "src/features/notifications/registrationLifecycle.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/notifications/registrationLifecycle.test.ts",
+        "toSymbol": "supports",
+        "callExpression": "unbridged.supports",
+        "sourcePath": "src/features/notifications/registrationLifecycle.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/notifications/registrationLifecycle.test.ts",
+        "toSymbol": "subscribeRegistrationRefresh",
+        "callExpression": "unbridged.subscribeRegistrationRefresh",
+        "sourcePath": "src/features/notifications/registrationLifecycle.test.ts"
+      },
+      {
+        "fromSymbol": "cancelAsync",
+        "toSymbol": "cancelAsync",
+        "callExpression": "options.platform.cancelAsync",
+        "sourcePath": "src/features/notifications/application/createNotificationClient.ts"
+      },
+      {
+        "fromSymbol": "dismissAsync",
+        "toSymbol": "dismissAsync",
+        "callExpression": "options.platform.dismissAsync",
+        "sourcePath": "src/features/notifications/application/createNotificationClient.ts"
+      },
+      {
+        "fromSymbol": "getInitialEventAsync",
+        "toSymbol": "getInitialEventAsync",
+        "callExpression": "options.platform.getInitialEventAsync",
+        "sourcePath": "src/features/notifications/application/createNotificationClient.ts"
+      },
+      {
+        "fromSymbol": "openSettingsAsync",
+        "toSymbol": "openSettingsAsync",
+        "callExpression": "openSettingsAsync",
+        "sourcePath": "src/features/notifications/application/createNotificationClient.ts"
+      },
+      {
+        "fromSymbol": "registerAsync",
+        "toSymbol": "registerAsync",
+        "callExpression": "registerAsync",
+        "sourcePath": "src/features/notifications/application/createNotificationClient.ts"
+      },
+      {
+        "fromSymbol": "scheduleAsync",
+        "toSymbol": "scheduleAsync",
+        "callExpression": "options.platform.scheduleAsync",
+        "sourcePath": "src/features/notifications/application/createNotificationClient.ts"
+      },
+      {
+        "fromSymbol": "subscribe",
+        "toSymbol": "subscribe",
+        "callExpression": "options.platform.subscribe",
+        "sourcePath": "src/features/notifications/application/createNotificationClient.ts"
+      },
+      {
+        "fromSymbol": "subscribeRegistrationRefresh",
+        "toSymbol": "subscribeRegistrationRefresh",
+        "callExpression": "subscribeRegistrationRefresh",
+        "sourcePath": "src/features/notifications/application/createNotificationClient.ts"
+      },
+      {
+        "fromSymbol": "supports",
+        "toSymbol": "supports",
+        "callExpression": "options.platform.supports",
+        "sourcePath": "src/features/notifications/application/createNotificationClient.ts"
+      },
+      {
+        "fromSymbol": "unregisterAsync",
+        "toSymbol": "unregisterAsync",
+        "callExpression": "options.platform.unregisterAsync",
+        "sourcePath": "src/features/notifications/application/createNotificationClient.ts"
+      },
+      {
+        "fromSymbol": "registerAsync",
+        "toSymbol": "registerAsync",
+        "callExpression": "options.platform.registerAsync",
+        "sourcePath": "src/features/notifications/application/createNotificationClient.ts"
+      },
+      {
+        "fromSymbol": "subscribeRegistrationRefresh",
+        "toSymbol": "supports",
+        "callExpression": "platform.supports",
+        "sourcePath": "src/features/notifications/application/createNotificationClient.ts"
+      },
+      {
+        "fromSymbol": "subscribeRegistrationRefresh",
+        "toSymbol": "subscribeRegistrationRefresh",
+        "callExpression": "platform.subscribeRegistrationRefresh",
+        "sourcePath": "src/features/notifications/application/createNotificationClient.ts"
+      },
+      {
+        "fromSymbol": "sendAsync",
+        "toSymbol": "sendAsync",
+        "callExpression": "transport.sendAsync",
+        "sourcePath": "src/features/notifications/application/createNotificationSender.ts"
+      },
+      {
+        "fromSymbol": "createExpoNotificationClient",
+        "toSymbol": "createNotificationClient",
+        "callExpression": "createNotificationClient",
+        "sourcePath": "src/features/notifications/adapters/expo/createExpoNotificationClient.ts"
+      },
+      {
+        "fromSymbol": "createExpoNotificationClient",
+        "toSymbol": "createExpoPlatformAdapter",
+        "callExpression": "createExpoPlatformAdapter",
+        "sourcePath": "src/features/notifications/adapters/expo/createExpoNotificationClient.ts"
+      },
+      {
+        "fromSymbol": "cancelAsync",
+        "toSymbol": "cancelScheduledNotificationAsync",
+        "callExpression": "options.notifications.cancelScheduledNotificationAsync",
+        "sourcePath": "src/features/notifications/adapters/expo/createExpoNotificationClient.ts"
+      },
+      {
+        "fromSymbol": "dismissAsync",
+        "toSymbol": "dismissNotificationAsync",
+        "callExpression": "options.notifications.dismissNotificationAsync",
+        "sourcePath": "src/features/notifications/adapters/expo/createExpoNotificationClient.ts"
+      },
+      {
+        "fromSymbol": "getInitialEventAsync",
+        "toSymbol": "getInitialEventAsync",
+        "callExpression": "getInitialEventAsync",
+        "sourcePath": "src/features/notifications/adapters/expo/createExpoNotificationClient.ts"
+      },
+      {
+        "fromSymbol": "registerAsync",
+        "toSymbol": "registerAsync",
+        "callExpression": "registerAsync",
+        "sourcePath": "src/features/notifications/adapters/expo/createExpoNotificationClient.ts"
+      },
+      {
+        "fromSymbol": "scheduleAsync",
+        "toSymbol": "scheduleAsync",
+        "callExpression": "scheduleAsync",
+        "sourcePath": "src/features/notifications/adapters/expo/createExpoNotificationClient.ts"
+      },
+      {
+        "fromSymbol": "subscribe",
+        "toSymbol": "subscribe",
+        "callExpression": "subscribe",
+        "sourcePath": "src/features/notifications/adapters/expo/createExpoNotificationClient.ts"
+      },
+      {
+        "fromSymbol": "subscribeRegistrationRefresh",
+        "toSymbol": "subscribeRegistrationRefresh",
+        "callExpression": "subscribeRegistrationRefresh",
+        "sourcePath": "src/features/notifications/adapters/expo/createExpoNotificationClient.ts"
+      },
+      {
+        "fromSymbol": "unregisterAsync",
+        "toSymbol": "unregisterForNotificationsAsync",
+        "callExpression": "options.notifications.unregisterForNotificationsAsync",
+        "sourcePath": "src/features/notifications/adapters/expo/createExpoNotificationClient.ts"
+      },
+      {
+        "fromSymbol": "registerAsync",
+        "toSymbol": "getDevicePushTokenAsync",
+        "callExpression": "options.notifications.getDevicePushTokenAsync",
+        "sourcePath": "src/features/notifications/adapters/expo/createExpoNotificationClient.ts"
+      },
+      {
+        "fromSymbol": "registerAsync",
+        "toSymbol": "registrationIdentity",
+        "callExpression": "registrationIdentity",
+        "sourcePath": "src/features/notifications/adapters/expo/createExpoNotificationClient.ts"
+      },
+      {
+        "fromSymbol": "subscribeRegistrationRefresh",
+        "toSymbol": "addPushTokenListener",
+        "callExpression": "options.notifications.addPushTokenListener",
+        "sourcePath": "src/features/notifications/adapters/expo/createExpoNotificationClient.ts"
+      },
+      {
+        "fromSymbol": "src/features/notifications/adapters/expo/createExpoNotificationClient.ts",
+        "toSymbol": "listener",
+        "callExpression": "listener",
+        "sourcePath": "src/features/notifications/adapters/expo/createExpoNotificationClient.ts"
+      },
+      {
+        "fromSymbol": "src/features/notifications/adapters/expo/createExpoNotificationClient.ts",
+        "toSymbol": "registrationIdentity",
+        "callExpression": "registrationIdentity",
+        "sourcePath": "src/features/notifications/adapters/expo/createExpoNotificationClient.ts"
+      },
+      {
+        "fromSymbol": "src/features/notifications/adapters/expo/createExpoNotificationClient.ts",
+        "toSymbol": "onError",
+        "callExpression": "onError",
+        "sourcePath": "src/features/notifications/adapters/expo/createExpoNotificationClient.ts"
+      },
+      {
+        "fromSymbol": "src/features/notifications/adapters/expo/createExpoNotificationClient.ts",
+        "toSymbol": "remove",
+        "callExpression": "subscription.remove",
+        "sourcePath": "src/features/notifications/adapters/expo/createExpoNotificationClient.ts"
+      },
+      {
+        "fromSymbol": "getInitialEventAsync",
+        "toSymbol": "getLastNotificationResponse",
+        "callExpression": "options.notifications.getLastNotificationResponse",
+        "sourcePath": "src/features/notifications/adapters/expo/createExpoNotificationClient.ts"
+      },
+      {
+        "fromSymbol": "getInitialEventAsync",
+        "toSymbol": "eventFromResponse",
+        "callExpression": "eventFromResponse",
+        "sourcePath": "src/features/notifications/adapters/expo/createExpoNotificationClient.ts"
+      },
+      {
+        "fromSymbol": "subscribe",
+        "toSymbol": "addNotificationReceivedListener",
+        "callExpression": "options.notifications.addNotificationReceivedListener",
+        "sourcePath": "src/features/notifications/adapters/expo/createExpoNotificationClient.ts"
+      },
+      {
+        "fromSymbol": "src/features/notifications/adapters/expo/createExpoNotificationClient.ts",
+        "toSymbol": "eventFromNotification",
+        "callExpression": "eventFromNotification",
+        "sourcePath": "src/features/notifications/adapters/expo/createExpoNotificationClient.ts"
+      },
+      {
+        "fromSymbol": "subscribe",
+        "toSymbol": "addNotificationResponseReceivedListener",
+        "callExpression": "options.notifications.addNotificationResponseReceivedListener",
+        "sourcePath": "src/features/notifications/adapters/expo/createExpoNotificationClient.ts"
+      },
+      {
+        "fromSymbol": "src/features/notifications/adapters/expo/createExpoNotificationClient.ts",
+        "toSymbol": "eventFromResponse",
+        "callExpression": "eventFromResponse",
+        "sourcePath": "src/features/notifications/adapters/expo/createExpoNotificationClient.ts"
+      },
+      {
+        "fromSymbol": "src/features/notifications/adapters/expo/createExpoNotificationClient.ts",
+        "toSymbol": "remove",
+        "callExpression": "received.remove",
+        "sourcePath": "src/features/notifications/adapters/expo/createExpoNotificationClient.ts"
+      },
+      {
+        "fromSymbol": "src/features/notifications/adapters/expo/createExpoNotificationClient.ts",
+        "toSymbol": "remove",
+        "callExpression": "response.remove",
+        "sourcePath": "src/features/notifications/adapters/expo/createExpoNotificationClient.ts"
+      },
+      {
+        "fromSymbol": "scheduleAsync",
+        "toSymbol": "scheduleNotificationAsync",
+        "callExpression": "notifications.scheduleNotificationAsync",
+        "sourcePath": "src/features/notifications/adapters/expo/createExpoNotificationClient.ts"
+      },
+      {
+        "fromSymbol": "eventFromNotification",
+        "toSymbol": "messageFromContent",
+        "callExpression": "messageFromContent",
+        "sourcePath": "src/features/notifications/adapters/expo/createExpoNotificationClient.ts"
+      },
+      {
+        "fromSymbol": "eventFromResponse",
+        "toSymbol": "messageFromContent",
+        "callExpression": "messageFromContent",
+        "sourcePath": "src/features/notifications/adapters/expo/createExpoNotificationClient.ts"
+      },
+      {
+        "fromSymbol": "messageFromContent",
+        "toSymbol": "isSerializableValue",
+        "callExpression": "isSerializableValue",
+        "sourcePath": "src/features/notifications/adapters/expo/createExpoNotificationClient.ts"
+      },
+      {
+        "fromSymbol": "createWebNotificationClient",
+        "toSymbol": "createNotificationClient",
+        "callExpression": "createNotificationClient",
+        "sourcePath": "src/features/notifications/adapters/web/createWebNotificationClient.ts"
+      },
+      {
+        "fromSymbol": "createWebNotificationClient",
+        "toSymbol": "createWebPlatformAdapter",
+        "callExpression": "createWebPlatformAdapter",
+        "sourcePath": "src/features/notifications/adapters/web/createWebNotificationClient.ts"
+      },
+      {
+        "fromSymbol": "getInitialEventAsync",
+        "toSymbol": "getInitialEventAsync",
+        "callExpression": "options.eventSource?.getInitialEventAsync",
+        "sourcePath": "src/features/notifications/adapters/web/createWebNotificationClient.ts"
+      },
+      {
+        "fromSymbol": "registerAsync",
+        "toSymbol": "registerAsync",
+        "callExpression": "registerAsync",
+        "sourcePath": "src/features/notifications/adapters/web/createWebNotificationClient.ts"
+      },
+      {
+        "fromSymbol": "subscribe",
+        "toSymbol": "subscribe",
+        "callExpression": "options.eventSource?.subscribe",
+        "sourcePath": "src/features/notifications/adapters/web/createWebNotificationClient.ts"
+      },
+      {
+        "fromSymbol": "subscribeRegistrationRefresh",
+        "toSymbol": "subscribeRegistrationRefresh",
+        "callExpression": "subscribeRegistrationRefresh",
+        "sourcePath": "src/features/notifications/adapters/web/createWebNotificationClient.ts"
+      },
+      {
+        "fromSymbol": "unregisterAsync",
+        "toSymbol": "unregisterAsync",
+        "callExpression": "unregisterAsync",
+        "sourcePath": "src/features/notifications/adapters/web/createWebNotificationClient.ts"
+      },
+      {
+        "fromSymbol": "registerAsync",
+        "toSymbol": "subscribe",
+        "callExpression": "options.serviceWorker.pushManager.subscribe",
+        "sourcePath": "src/features/notifications/adapters/web/createWebNotificationClient.ts"
+      },
+      {
+        "fromSymbol": "registerAsync",
+        "toSymbol": "toJSON",
+        "callExpression": "subscription.toJSON",
+        "sourcePath": "src/features/notifications/adapters/web/createWebNotificationClient.ts"
+      },
+      {
+        "fromSymbol": "subscribeRegistrationRefresh",
+        "toSymbol": "subscribeSubscriptionChange",
+        "callExpression": "eventSource.subscribeSubscriptionChange",
+        "sourcePath": "src/features/notifications/adapters/web/createWebNotificationClient.ts"
+      },
+      {
+        "fromSymbol": "src/features/notifications/adapters/web/createWebNotificationClient.ts",
+        "toSymbol": "registerAsync",
+        "callExpression": "registerAsync",
+        "sourcePath": "src/features/notifications/adapters/web/createWebNotificationClient.ts"
+      },
+      {
+        "fromSymbol": "unregisterAsync",
+        "toSymbol": "getSubscription",
+        "callExpression": "pushManager.getSubscription",
+        "sourcePath": "src/features/notifications/adapters/web/createWebNotificationClient.ts"
+      },
+      {
+        "fromSymbol": "unregisterAsync",
+        "toSymbol": "unsubscribe",
+        "callExpression": "subscription.unsubscribe",
+        "sourcePath": "src/features/notifications/adapters/web/createWebNotificationClient.ts"
       }
     ],
-    "typeReferences": [],
+    "typeReferences": [
+      {
+        "fromSymbol": "CreateNotificationClientOptions",
+        "toType": "NotificationPlatformAdapter",
+        "sourcePath": "src/features/notifications/application/createNotificationClient.ts"
+      },
+      {
+        "fromSymbol": "CreateNotificationClientOptions",
+        "toType": "PermissionClient",
+        "sourcePath": "src/features/notifications/application/createNotificationClient.ts"
+      },
+      {
+        "fromSymbol": "NotificationClient",
+        "toType": "NotificationEvent",
+        "sourcePath": "src/features/notifications/application/createNotificationClient.ts"
+      },
+      {
+        "fromSymbol": "NotificationClient",
+        "toType": "NotificationMessage",
+        "sourcePath": "src/features/notifications/application/createNotificationClient.ts"
+      },
+      {
+        "fromSymbol": "NotificationClient",
+        "toType": "NotificationOperation",
+        "sourcePath": "src/features/notifications/application/createNotificationClient.ts"
+      },
+      {
+        "fromSymbol": "NotificationClient",
+        "toType": "NotificationRegistration",
+        "sourcePath": "src/features/notifications/application/createNotificationClient.ts"
+      },
+      {
+        "fromSymbol": "NotificationClient",
+        "toType": "PermissionState",
+        "sourcePath": "src/features/notifications/application/createNotificationClient.ts"
+      },
+      {
+        "fromSymbol": "createNotificationClient",
+        "toType": "CreateNotificationClientOptions",
+        "sourcePath": "src/features/notifications/application/createNotificationClient.ts"
+      },
+      {
+        "fromSymbol": "createNotificationClient",
+        "toType": "NotificationClient",
+        "sourcePath": "src/features/notifications/application/createNotificationClient.ts"
+      },
+      {
+        "fromSymbol": "NotificationPlatformAdapter",
+        "toType": "NotificationEvent",
+        "sourcePath": "src/features/notifications/ports/notificationPlatform.ts"
+      },
+      {
+        "fromSymbol": "NotificationPlatformAdapter",
+        "toType": "NotificationMessage",
+        "sourcePath": "src/features/notifications/ports/notificationPlatform.ts"
+      },
+      {
+        "fromSymbol": "NotificationPlatformAdapter",
+        "toType": "NotificationOperation",
+        "sourcePath": "src/features/notifications/ports/notificationPlatform.ts"
+      },
+      {
+        "fromSymbol": "NotificationPlatformAdapter",
+        "toType": "NotificationPlatform",
+        "sourcePath": "src/features/notifications/ports/notificationPlatform.ts"
+      },
+      {
+        "fromSymbol": "NotificationPlatformAdapter",
+        "toType": "NotificationRegistration",
+        "sourcePath": "src/features/notifications/ports/notificationPlatform.ts"
+      },
+      {
+        "fromSymbol": "NotificationEvent",
+        "toType": "NotificationEventKind",
+        "sourcePath": "src/types/notification.ts"
+      },
+      {
+        "fromSymbol": "NotificationEvent",
+        "toType": "NotificationMessage",
+        "sourcePath": "src/types/notification.ts"
+      },
+      {
+        "fromSymbol": "NotificationEvent",
+        "toType": "NotificationPlatform",
+        "sourcePath": "src/types/notification.ts"
+      },
+      {
+        "fromSymbol": "NotificationMessage",
+        "toType": "SerializableValue",
+        "sourcePath": "src/types/notification.ts"
+      },
+      {
+        "fromSymbol": "NotificationRegistration",
+        "toType": "NotificationPlatform",
+        "sourcePath": "src/types/notification.ts"
+      },
+      {
+        "fromSymbol": "NotificationRegistration",
+        "toType": "NotificationRegistrationIdentity",
+        "sourcePath": "src/types/notification.ts"
+      }
+    ],
     "componentComposition": []
   }
 }

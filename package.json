@@ -1,6 +1,6 @@
 {
   "name": "@ankhorage/notification",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Unified, platform-independent notification infrastructure for the Ankhorage ecosystem, enabling consistent notification management and delivery across applications and channels.",
   "keywords": [
     "ankhorage",

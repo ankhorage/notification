@@ -1,3 +1,56 @@
 graph LR
+  module_src_capabilities_index_ts["src/capabilities/index.ts"]
+  module_src_expo_index_ts["src/expo/index.ts"]
+  module_src_features_notifications_adapters_expo_createExpoNotificationClient_ts["src/features/notifications/adapters/expo/createExpoNotificationClient.ts"]
+  module_src_features_notifications_adapters_web_createWebNotificationClient_ts["src/features/notifications/adapters/web/createWebNotificationClient.ts"]
+  module_src_features_notifications_application_createNotificationClient_ts["src/features/notifications/application/createNotificationClient.ts"]
+  module_src_features_notifications_application_createNotificationSender_ts["src/features/notifications/application/createNotificationSender.ts"]
+  module_src_features_notifications_capabilities_notificationCapabilities_ts["src/features/notifications/capabilities/notificationCapabilities.ts"]
+  module_src_features_notifications_ports_notificationPlatform_ts["src/features/notifications/ports/notificationPlatform.ts"]
+  module_src_features_notifications_registrationLifecycle_test_ts["src/features/notifications/registrationLifecycle.test.ts"]
   module_src_index_test_ts["src/index.test.ts"]
   module_src_index_ts["src/index.ts"]
+  module_src_server_index_ts["src/server/index.ts"]
+  module_src_types_notification_ts["src/types/notification.ts"]
+  module_src_web_index_ts["src/web/index.ts"]
+  export_createNotificationClient["createNotificationClient"]
+  module_src_features_notifications_application_createNotificationClient_ts --> export_createNotificationClient
+  export_createNotificationClient -.-> export_CreateNotificationClientOptions
+  export_createNotificationClient -.-> export_NotificationClient
+  export_CreateNotificationClientOptions["CreateNotificationClientOptions"]
+  module_src_features_notifications_application_createNotificationClient_ts --> export_CreateNotificationClientOptions
+  export_CreateNotificationClientOptions -.-> export_NotificationPlatformAdapter
+  export_NotificationClient["NotificationClient"]
+  module_src_features_notifications_application_createNotificationClient_ts --> export_NotificationClient
+  export_NotificationClient -.-> export_NotificationEvent
+  export_NotificationClient -.-> export_NotificationMessage
+  export_NotificationClient -.-> export_NotificationOperation
+  export_NotificationClient -.-> export_NotificationRegistration
+  export_NotificationEvent["NotificationEvent"]
+  module_src_types_notification_ts --> export_NotificationEvent
+  export_NotificationEvent -.-> export_NotificationEventKind
+  export_NotificationEvent -.-> export_NotificationMessage
+  export_NotificationEvent -.-> export_NotificationPlatform
+  export_NotificationEventKind["NotificationEventKind"]
+  module_src_types_notification_ts --> export_NotificationEventKind
+  export_NotificationMessage["NotificationMessage"]
+  module_src_types_notification_ts --> export_NotificationMessage
+  export_NotificationOperation["NotificationOperation"]
+  module_src_types_notification_ts --> export_NotificationOperation
+  export_NotificationPlatform["NotificationPlatform"]
+  module_src_types_notification_ts --> export_NotificationPlatform
+  export_NotificationPlatformAdapter["NotificationPlatformAdapter"]
+  module_src_features_notifications_ports_notificationPlatform_ts --> export_NotificationPlatformAdapter
+  export_NotificationPlatformAdapter -.-> export_NotificationEvent
+  export_NotificationPlatformAdapter -.-> export_NotificationMessage
+  export_NotificationPlatformAdapter -.-> export_NotificationOperation
+  export_NotificationPlatformAdapter -.-> export_NotificationPlatform
+  export_NotificationPlatformAdapter -.-> export_NotificationRegistration
+  export_NotificationRegistration["NotificationRegistration"]
+  module_src_types_notification_ts --> export_NotificationRegistration
+  export_NotificationRegistration -.-> export_NotificationPlatform
+  export_NotificationRegistration -.-> export_NotificationRegistrationIdentity
+  export_NotificationRegistrationIdentity["NotificationRegistrationIdentity"]
+  module_src_types_notification_ts --> export_NotificationRegistrationIdentity
+  export_NotificationUnsupportedError["NotificationUnsupportedError"]
+  module_src_types_notification_ts --> export_NotificationUnsupportedError
